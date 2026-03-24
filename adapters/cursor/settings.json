@@ -1,0 +1,10 @@
+{
+  "skills": {
+    "enabled": true,
+    "paths": ["../../skills"]
+  },
+  "commands": {
+    "enabled": true,
+    "paths": ["../../commands"]
+  }
+}

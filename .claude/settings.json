@@ -1,0 +1,10 @@
+{
+  "python": {
+    "auto_venv": true,
+    "venv_path": "venv",
+    "setup_script": ".claude/scripts/setup_venv.sh"
+  },
+  "commands": {
+    "auto_setup": true
+  }
+}

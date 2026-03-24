@@ -1,0 +1,53 @@
+<skills>
+
+You have additional SKILLs documented in directories containing a "SKILL.md" file.
+
+These skills are:
+ - code-reviewing -> "skills/code-reviewing/SKILL.md"
+ - code-writing -> "skills/code-writing/SKILL.md"
+ - deploy-pipeline -> "skills/deploy-pipeline/SKILL.md"
+ - documentation-writing -> "skills/documentation-writing/SKILL.md"
+ - feature-execution -> "skills/feature-execution/SKILL.md"
+ - infrastructure-setup -> "skills/infrastructure-setup/SKILL.md"
+ - methodology -> "skills/methodology/SKILL.md"
+ - post-deploy-qa -> "skills/post-deploy-qa/SKILL.md"
+ - pre-deploy-qa -> "skills/pre-deploy-qa/SKILL.md"
+ - project-planning -> "skills/project-planning/SKILL.md"
+ - prompt-master -> "skills/prompt-master/SKILL.md"
+ - security-auditor -> "skills/security-auditor/SKILL.md"
+ - skill-master -> "skills/skill-master/SKILL.md"
+ - skill-test-designer -> "skills/skill-test-designer/SKILL.md"
+ - skill-tester -> "skills/skill-tester/SKILL.md"
+ - task-decomposition -> "skills/task-decomposition/SKILL.md"
+ - tech-spec-planning -> "skills/tech-spec-planning/SKILL.md"
+ - test-master -> "skills/test-master/SKILL.md"
+ - user-spec-planning -> "skills/user-spec-planning/SKILL.md"
+
+IMPORTANT: You MUST read the SKILL.md file whenever the description of the skills matches the user intent, or may help accomplish their task.
+
+<available_skills>
+
+code-reviewing: `|`
+code-writing: `|`
+deploy-pipeline: `|`
+documentation-writing: `|`
+feature-execution: `|`
+infrastructure-setup: `|`
+methodology: `|`
+post-deploy-qa: `|`
+pre-deploy-qa: `|`
+project-planning: `|`
+prompt-master: `|`
+security-auditor: `|`
+skill-master: `|`
+skill-test-designer: `|`
+skill-tester: `|`
+task-decomposition: `|`
+tech-spec-planning: `|`
+test-master: `|`
+user-spec-planning: `|`
+</available_skills>
+
+Paths referenced within SKILL.md files are relative to that SKILL folder. For example `reference/workflows.md` refers to the workflows file inside the skill's reference folder.
+
+</skills>
