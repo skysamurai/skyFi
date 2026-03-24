@@ -5,6 +5,7 @@ node_modules/
 # Environment & secrets
 .env
 .env.*
+!.env.example
 *.key
 *.pem
 credentials.json
@@ -24,6 +25,9 @@ Thumbs.db
 # IDE
 .vscode/settings.json
 .idea/
+
+# Build output
+dist/
 
 # Logs
 *.log

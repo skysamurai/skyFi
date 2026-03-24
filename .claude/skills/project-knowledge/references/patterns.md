@@ -52,10 +52,14 @@ type: reference
 
 ## Security Gates
 
-### Pre-commit
-- TypeScript compilation without errors
-- ESLint with no errors
-- No secrets committed (gitleaks or similar)
+### Pre-commit (husky + lint-staged)
+- **gitleaks** — blocks secrets (install: `winget install gitleaks`)
+- **ESLint** — runs on staged `.ts` files, auto-fix applied
+- **TypeScript** — `tsc --noEmit`, blocks type errors
+
+### Pre-push
+- All unit tests pass (`npm test`)
+- Cocos Creator build succeeds (manual step)
 
 ### Pre-push
 - All unit tests pass

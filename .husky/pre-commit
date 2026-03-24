@@ -1,0 +1,27 @@
+#!/bin/sh
+
+echo "Running pre-commit checks..."
+
+# 1. Secret scanning (gitleaks)
+if command -v gitleaks &> /dev/null; then
+  echo "Running gitleaks..."
+  gitleaks protect --staged --redact --no-banner
+  if [ $? -ne 0 ]; then
+    echo "BLOCKED: gitleaks detected secrets. Remove them before committing."
+    exit 1
+  fi
+  echo "OK: gitleaks clean"
+else
+  echo "WARNING: gitleaks not installed."
+  echo "Install with: winget install gitleaks"
+  echo "Skipping secret scan."
+fi
+
+# 2. ESLint + TypeScript check on staged files
+npx lint-staged
+if [ $? -ne 0 ]; then
+  echo "BLOCKED: lint-staged failed. Fix errors before committing."
+  exit 1
+fi
+
+echo "All pre-commit checks passed."

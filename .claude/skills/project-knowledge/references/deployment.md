@@ -42,8 +42,8 @@ type: reference
 
 ## Environment Variables
 
-Stored in `.env` (not committed). Reference `.env.example`:
-- `YANDEX_APP_ID` — app ID from Developer Console
+Stored in `.env` (not committed — see `.env.example`):
+- `YANDEX_APP_ID` — app ID from Developer Console (fill after app registration)
 - `ANALYTICS_KEY` — Yandex Metrica tracking ID (future)
 - `NODE_ENV` — `development` | `production`
 
