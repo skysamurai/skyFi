@@ -9,154 +9,110 @@ type: reference
 ## Technology Stack
 
 ### Core Framework
-- **Game Engine:** Cocos Creator 3.8.5 LTS
-- **Programming Language:** TypeScript 4.x
-- **Platform Target:** Web (HTML5) for Yandex.Games
-- **Build System:** Cocos Creator built-in build pipeline
+- **Game Engine:** Cocos Creator 3.8.x LTS
+- **Language:** TypeScript
+- **Platform Target:** Web (HTML5) for Yandex Games — desktop and mobile browsers
+- **Build System:** Cocos Creator built-in pipeline (web-mobile target)
 
 ### Development Tools
 - **IDE:** VS Code with Cocos Creator extension
-- **Version Control:** Git with GitHub
+- **Version Control:** Git + GitHub
 - **Package Management:** npm (via Cocos Creator)
-- **Graphics Editor:** Aseprite / Photoshop for pixel art
-- **Audio Tools:** BFXR / Audacity for sound effects
+- **Graphics:** Figma (UI mockups) + Aseprite or Illustrator (sprite art — vector style per ux-guidelines)
+- **Audio:** BFXR / Audacity for sound effects
 
 ### Key Dependencies
-- **Cocos Creator 3.8.5 LTS:** Primary game engine with 2D rendering, physics, UI system
-- **TypeScript:** Strong typing for maintainability and autocompletion
-- **Yandex.Games SDK:** Platform integration (auth, leaderboards, ads, payments)
-- **Physics:** Built-in Box2D (Cocos PhysicsSystem2D) for collision detection
-- **UI System:** Cocos Creator UI components (Widget, Layout, Canvas)
+- **Cocos Creator 3.8.x LTS:** 2D rendering, UI system, scene management, animation, physics
+- **TypeScript:** Type safety for complex game state and economy logic
+- **Yandex Games SDK (`@yandex-games/sdk`):** Auth, leaderboards, rewarded ads, IAP, cloud saves
+- **Colyseus (future, Phase 3):** WebSocket-based multiplayer server framework
 
-### Why This Stack?
-- **Cocos Creator 3.8.5 LTS:** Proven stability, excellent WebGL export, strong TypeScript support, visual editor for rapid prototyping
-- **TypeScript:** Type safety reduces runtime errors, better IDE support, easier refactoring for complex game state management
-- **Web Target:** Direct compatibility with Yandex.Games platform requirements
-- **Built-in Physics:** Box2D integration simplifies ricochet mechanics implementation
+### Why This Stack
+- **Cocos Creator 2D:** Excellent WebGL export, lightweight bundles, good mobile performance in browser, strong TypeScript support, visual editor
+- **2D over 3D:** Smaller bundle size (critical for Yandex Games load time limits), better performance on low-end mobile devices, faster art pipeline for solo developer
+- **Yandex Games SDK:** Required for platform monetization and social features
 
 ## Project Structure
 
-### Directory Layout
 ```
-SectorOfDeath-cocos/
-├── assets/
-│   ├── scenes/                 # Game scenes (main menu, recon, tactical, upgrade)
-│   ├── scripts/                # TypeScript components organized by feature
-│   │   ├── managers/           # Singleton managers (Game, Scene, Resource, YandexSDK, Save)
-│   │   ├── recon/              # Recon scene components (GridGenerator, Cell, ReconController)
-│   │   ├── tactical/           # Tactical scene components (AimSystem, RicochetPhysics, Enemy)
-│   │   ├── ui/                 # UI components (ResourcePanel, VictoryScreen, Settings)
-│   │   └── utils/              # Utility functions and constants
-│   ├── prefabs/                # Reusable prefabs (Cell, Enemy, Obstacle, Bullet)
-│   ├── resources/              # Dynamic assets
-│   │   ├── textures/           # Sprite sheets and images
-│   │   ├── audio/              # Music and sound effects
-│   │   └── configs/            # JSON configuration files
-│   ├── animations/             # Animation clips
-│   └── fonts/                  # Font assets
-├── settings/                   # Cocos Creator project settings
-├── packages/                   # npm packages
-└── build/                     # Built game output
+skyFi/
+├── .claude/
+│   └── skills/project-knowledge/   # AI context documentation
+├── docs/
+│   └── CONCEPT.md                  # Game design concept v0.3
+├── work/
+│   └── backlog/                    # features.md, roadmap.md
+├── game/                           # Cocos Creator project root (created during dev)
+│   ├── assets/
+│   │   ├── scenes/                 # Game scenes
+│   │   │   ├── Boot.scene          # Initialization, SDK setup
+│   │   │   ├── MainMenu.scene      # Ship market, player stats
+│   │   │   ├── StarMap.scene       # Universe map, route planning
+│   │   │   ├── Travel.scene        # In-flight: scanner, events, HUD
+│   │   │   └── Station.scene       # Planet/station UI
+│   │   ├── scripts/
+│   │   │   ├── managers/           # Singletons: Game, Scene, Economy, YandexSDK, Save
+│   │   │   ├── travel/             # TravelController, Scanner, EventSystem, Hibernation
+│   │   │   ├── map/                # StarMap, Route, Planet, Channel
+│   │   │   ├── ship/               # Ship, ModuleSlot, Autopilot, Crew
+│   │   │   ├── economy/            # Market, Contract, Station, PriceEngine
+│   │   │   ├── events/             # RandomEvent, EventResolver, EventTypes
+│   │   │   ├── ui/                 # HUD, Panels, Modals, LeaderboardUI
+│   │   │   └── utils/              # Constants, Helpers, Types
+│   │   ├── prefabs/                # Ship, Planet, Station, EventCard, ModuleSlot UI
+│   │   ├── resources/
+│   │   │   ├── textures/           # Sprites, backgrounds, UI elements
+│   │   │   ├── audio/              # Music, SFX
+│   │   │   └── configs/            # planets.json, ships.json, modules.json, events.json
+│   │   └── fonts/
+│   └── settings/                   # Cocos Creator project settings
+├── old/                            # Previous framework files (archived)
+├── CLAUDE.md
+├── .gitignore
+└── README.md
 ```
 
-### Key Components
+## Key Components
 
-#### Scene Management
-- **Main Menu Scene:** Game entry point with "New Game", "Continue", "Settings" options
-- **Recon Scene:** Grid-based exploration with Minesweeper mechanics
-- **Tactical Scene:** Combat phase with ricochet shooting physics
-- **Upgrade Scene:** Post-level enhancement selection screen
+### Manager System (Singletons)
+- **GameManager:** Global state, player data, session tracking
+- **EconomyManager:** Prices, market fluctuation, contract generation
+- **YandexSDKManager:** Wraps SDK calls — ads, payments, leaderboards, cloud save
+- **SaveManager:** localStorage (dev) → Yandex playerStorage (production)
+- **EventManager:** Random event pool, probability weights, resolution logic
 
-#### Manager System (Singleton Pattern)
-- **GameManager:** Global game state, player progress, resource tracking
-- **SceneManager:** Handles scene transitions and persistence
-- **ResourceManager:** Asset loading and caching
-- **YandexSDKManager:** Platform SDK integration wrapper
-- **SaveManager:** Local storage → Yandex SDK migration path
-
-#### Gameplay Components
-- **GridGenerator:** Procedural field generation with enemy placement
-- **Cell Component:** Individual grid cell behavior (states: hidden, revealed, enemy, number)
-- **AimSystem:** Ricochet trajectory prediction and visualization
-- **RicochetPhysics:** Raycast-based collision detection with reflection calculations
-- **Enemy Component:** Enemy AI and type-specific behavior
+### Core Systems
+- **Ship System:** Module slots, traction calculation, fuel consumption formula
+- **Travel System:** Real-time movement on star map, scanner mini-interactions, hibernation capsule
+- **Route System:** Distance calculation (Euclidean × 1000), autopilot pathfinding (Dijkstra for Pro)
+- **Event System:** Event probability by route zone, decision tree, outcome application
+- **Station System:** Ownership, level progression, income calculation from traffic
 
 ## Data Flow
 
-### Game State Flow
-1. **Initialization:** Yandex SDK init → GameManager setup → Load saved progress
-2. **Recon Phase:** Grid generation → Player cell selection → Resource deduction
-3. **Combat Trigger:** Enemy cell discovered → Scene transition → Tactical setup
-4. **Tactical Phase:** Aim system activation → Ricochet calculation → Combat resolution
-5. **Result Processing:** Victory/Defeat evaluation → Progress saving → Scene transition
-
-### Resource Management
-- **Health:** Tracks squad members, zero results in defeat
-- **Ammo:** Limited per combat encounter, strategic conservation required
-- **Command Points:** Action currency for both recon and combat phases
-- **Progression Currency:** Earned after successful levels for upgrades
-
-### Save System
-1. **MVP:** localStorage for rapid prototyping
-2. **Production:** Yandex.Games playerStorage API for cloud persistence
-3. **Migration Path:** localStorage fallback with SDK upgrade capability
+1. **Boot:** Yandex SDK init → load player save → apply to GameManager
+2. **Main Menu:** Show ship market or player HQ based on save state
+3. **Star Map:** Player selects destination → route calculated → fuel check
+4. **Travel Start:** Travel scene loads → real-time ship movement begins
+5. **During Travel:** Scanner events, crew tasks, random events fire on timeline
+6. **Event Resolution:** Player decision → outcome applied (fuel, cargo, money, ship damage)
+7. **Arrival:** Planet/station scene → trade, refuel, take contracts, upgrade
+8. **Save:** After each major action → SaveManager persists state
 
 ## Data Model
 
-### Player Data
-```typescript
-interface PlayerData {
-  currentLevel: number;
-  resources: {
-    health: number;
-    ammo: number;
-    commandPoints: number;
-    currency: number;
-  };
-  upgrades: Upgrade[];
-  achievements: Achievement[];
-  settings: GameSettings;
-}
-```
+Player state is persisted via SaveManager and includes: KosmoCoins balance, owned ship with all its stats (fuel level, tank volume, speed, fuel consumption, traction slots used/total, autopilot tier, hull integrity), equipped modules list, crew members with roles and experience, current cargo hold contents, owned stations with their levels and positions, per-planet reputation scores, cargo license level, and aggregate stats for leaderboards.
 
-### Level Configuration
-```typescript
-interface LevelConfig {
-  gridSize: { width: number; height: number };
-  enemyCount: number;
-  enemyTypes: EnemyType[];
-  resourceAllocation: {
-    health: number;
-    ammo: number;
-    commandPoints: number;
-  };
-  obstacles: ObstacleConfig[];
-}
-```
+Planet and ship configs live in JSON files under `game/assets/resources/configs/`. Each planet config carries: id, name, map coordinates (x/y), primary resource type, list of required module types for access, current fuel price, and trade price multiplier. Ship configs carry the same stat fields as ship purchase market cards.
 
-### Enemy Types
-```typescript
-enum EnemyType {
-  INFANTRY = 'infantry',      // 1 hit, standard behavior
-  MACHINE_GUNNER = 'machine_gunner',  // 2 hits, raises alarm
-  SNIPER = 'sniper',          // Requires ricochet hit
-  OFFICER = 'officer',        // Calls reinforcements
-  MINE = 'mine'               // Explosive trap
-}
-```
+Data shapes are defined in TypeScript interfaces under `game/assets/scripts/utils/Types.ts` once that file is created during development.
 
 ## External Integrations
 
-### Yandex.Games SDK
-- **Authentication:** YaGames.init() for user identification
-- **Progress Saving:** playerStorage.setData/getData
-- **Leaderboards:** Score submission and ranking
-- **Achievements:** Unlock tracking and display
-- **Advertising:** Interstitial ads between levels/on defeat
-- **Analytics:** Gameplay event tracking
-
-### Build and Deployment
-- **Export Format:** Web (HTML5) single-page application
-- **Asset Optimization:** Texture atlases, audio compression
-- **Bundle Splitting:** Code and asset separation for faster loading
-- **CDN Deployment:** Yandex.Games platform hosting
+### Yandex Games SDK
+- **Auth:** `YaGames.init()` + player identification
+- **Cloud Save:** `playerStorage.setData / getData`
+- **Leaderboards:** Score submission for 5 separate boards
+- **Rewarded Ads:** Before hibernation, contract bonus, emergency refuel
+- **IAP:** KosmoCoins packs, premium ships, season pass, VIP
+- **Loading API:** `features.LoadingAPI.ready()` — required by platform

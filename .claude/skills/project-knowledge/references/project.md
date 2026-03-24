@@ -4,43 +4,38 @@ description: High-level project overview, target audience, problem solved, key f
 type: reference
 ---
 
-# SectorOfDeath Game
+# SkyFi
 
 ## Overview
-SectorOfDeath is a tactical turn-based survival game that combines three seemingly incompatible genres: classic Minesweeper, old-school tactical games like "Petka and Chapaev", and harsh resource economics. Players command a gendarmerie squad in an alternate Russian Empire setting, trapped in the abandoned military testing ground "Sector 8".
-
-The game features a unique hybrid gameplay loop: reconnaissance on a grid-based field (Minesweeper mechanics) followed by tactical combat scenes with ricochet-based shooting physics. Limited resources (health, ammo, command points) create strategic depth where every decision matters.
+SkyFi is a Space Logistics RPG for Yandex Games (desktop and mobile). The player takes the role of a lone space pilot — a "Sky Samurai" — who sold his father's house, bought a ship, and now hauls cargo across the solar system. The game blends trading, route planning, ship management, and random events into a progression loop that scales from solo play to multiplayer economy and empire building.
 
 ## Target Audience
-- **Demographic:** Men and women aged 25-45 who grew up with retro games (Minesweeper, Heroes of Might and Magic 3) and seek meaningful engagement beyond hyper-casual clickers.
-- **Platform Users:** Mid-core game enthusiasts on Yandex.Games platform looking for depth, progression, and challenge in 15-20 minute sessions.
-- **Niche Gamers:** Fans of tactical games, tabletop wargames, and roguelikes who want a browser-based experience without installation.
-- **Content Creators:** Streamers and bloggers who appreciate tense decision-making moments that create engaging viewer content.
+- **Primary:** Casual-to-mid-core players aged 18–40 on Yandex Games who enjoy economic and strategy games
+- **Secondary:** Mobile players who want meaningful decisions in short sessions (5–20 min)
+- **Platform:** Yandex Games web platform, desktop and mobile browsers
 
 ## Problem Solved
-1. **Meaningful Time Investment:** Fills "empty time" with intellectual challenge rather than mindless clicking.
-2. **Genre Innovation:** Offers a unique hybrid mechanics not found on Yandex.Games platform.
-3. **Authentic Challenge:** Provides honest difficulty where defeat is possible, making victory meaningful.
-4. **Atmospheric Immersion:** Delivers rich stylized setting (steampunk-Russia) instead of generic browser game aesthetics.
+1. **Depth in browser:** Most Yandex Games titles are hyper-casual. SkyFi offers strategic depth — economy, risk management, route optimization — without requiring installation.
+2. **Session flexibility:** Short sessions (one delivery run) or long sessions (managing stations, trading) — both feel complete.
+3. **Progression ownership:** Player feels genuine growth from a broke pilot to a space magnate with their own stations.
 
 ## Key Features
-1. **Grid-based Reconnaissance:** Explore unknown territory using Minesweeper-like mechanics with limited command points.
-2. **Ricochet Combat System:** Tactical shooting with physics-based bullet deflection requiring angle calculations.
-3. **Resource Management:** Three key resources (Health, Ammo, Command Points) with meaningful trade-offs.
-4. **Progression System:** Unlockable enhancements between levels (armor-piercing rounds, shovels, medkits).
-5. **Yandex.Games Integration:** Full SDK support for leaderboards, achievements, and cloud saves.
+1. **Ship & Module System:** Buy a ship, equip modules (fuel tanks, shields, heat protection, cargo bays). Each module costs a traction slot — more modules means slower speed and higher fuel consumption.
+2. **Real-time Space Travel:** Ship flies across an animated star map. During travel the player manages the ship (scanner, thrust, crew tasks) or enters hibernation to skip time.
+3. **Random Events:** Pirates, asteroid clouds, emergency shuttles, cargo breaches, plague — each flight has unpredictable consequences requiring decisions.
+4. **Space Stations:** Buy and develop stations (levels 1–5) at strategic map positions. Other players' traffic generates passive income.
+5. **Yandex Games Integration:** Rewarded ads, IAP, leaderboards (wealth, trade volume, deliveries, station empire), cloud saves.
 
-## Out of Scope
-- Multiplayer or cooperative gameplay
-- Real-time action mechanics
-- Complex 3D graphics or physics
-- Mobile app store distribution (primary platform is Yandex.Games web)
-- Cross-platform save synchronization beyond Yandex account
-- User-generated content or level editors
+## Out of Scope (MVP)
+- Real-time multiplayer combat
+- 3D graphics or physics
+- PvP station raids (planned for Phase 4)
+- User-generated content
+- Mobile app store distribution (web-only via Yandex Games)
 
 ## Success Metrics
-- Player retention (session length, return rate)
-- Completion rates across difficulty levels
-- Achievement unlock statistics
-- User ratings and reviews on Yandex.Games
-- Social sharing and content creation metrics
+- Session length and return rate
+- Rewarded ad interactions per session
+- IAP conversion rate
+- Leaderboard participation
+- Ratings on Yandex Games platform

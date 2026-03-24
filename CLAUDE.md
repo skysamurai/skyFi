@@ -6,6 +6,9 @@
 - AI prompts: English
 - User-facing docs (README): Russian
 
+## Backlog
+work/backlog/
+
 ## Project Overview
 SkyFi — Space Logistics RPG for Yandex Games (desktop + mobile).
 Stack: Cocos Creator 3.x, TypeScript, 2D.
@@ -34,14 +37,3 @@ See full concept: docs/CONCEPT.md
 - NEVER push .env files with secrets
 - Only push source code and configuration files
 
-## Project Structure
-skyFi/
-├── .claude/
-│   ├── settings.json
-│   └── skills/project-knowledge/   # Project docs for AI context
-├── docs/
-│   └── CONCEPT.md                  # Game concept v0.3
-├── game/                           # Cocos Creator project (created later)
-├── old/                            # Previous files (framework setup)
-├── CLAUDE.md
-└── .gitignore

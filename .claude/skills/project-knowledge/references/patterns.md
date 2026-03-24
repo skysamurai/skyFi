@@ -9,114 +9,76 @@ type: reference
 ## Git Workflow
 
 ### Branch Structure
-- **main:** Production-ready code, deployable to Yandex.Games
-- **develop:** Integration branch for feature development
-- **feature/***: New functionality (e.g., `feature/ricochet-physics`)
-- **hotfix/***: Critical production fixes
-- **release/***: Version preparation and testing
+- **main:** Production-ready code, deployed to Yandex Games
+- **dev:** Integration branch for active development
+- **feature/\*:** New gameplay systems or features (e.g., `feature/travel-scanner`)
+- **hotfix/\*:** Critical production fixes
+- **release/\*:** Version preparation and testing before Yandex submission
 
 ### Branch Decision Criteria
-- **Feature branches:** Any new gameplay mechanic, UI component, or system enhancement
-- **Hotfix branches:** Critical bugs affecting gameplay or platform compliance
-- **Release branches:** When preparing for Yandex.Games submission
-- **Direct commits to develop:** Minor documentation or config changes only
+- **feature/\*:** Any new mechanic, UI screen, game system, or content addition
+- **hotfix/\*:** Bugs breaking gameplay or platform SDK compliance in production
+- **release/\*:** When preparing a build for Yandex Games submission
+- **Direct commits to dev:** Minor config changes, documentation, typo fixes only
 
 ### Commit Guidelines
-- **Format:** Conventional Commits (feat:, fix:, chore:, docs:, test:)
-- **Scope:** Include affected component (e.g., `feat(recon): add grid generation`)
-- **Message:** Descriptive, explains "why" not just "what"
-- **Example:** `feat(tactical): implement basic ricochet physics for MVP`
+- **Format:** Conventional Commits (`feat:`, `fix:`, `chore:`, `docs:`, `test:`)
+- **Scope:** Include affected system (`feat(travel): add hibernation capsule`)
+- **Language:** English commit messages
 
 ### Pull Request Process
-1. **Branch:** Create from `develop`
-2. **Development:** Complete feature with tests
-3. **Review:** Open PR against `develop` with:
-   - Description of changes
-   - Testing instructions
-   - Screenshots/videos for visual changes
-4. **Merge:** After approval, squash merge to keep history clean
-5. **Delete:** Remove feature branch after merge
+1. Create branch from `dev`
+2. Complete feature with tests
+3. Open PR against `dev` — include description and testing steps
+4. Squash merge after approval
+5. Delete feature branch after merge
 
 ## Testing Requirements
 
-### Per Branch Requirements
-- **Feature branches:** Unit tests for new logic, integration tests for systems
-- **Hotfix branches:** Regression tests for the fix
-- **Release branches:** Full end-to-end testing, Yandex SDK integration tests
+### Per Branch
+- **feature/\*:** Unit tests for new logic (economy calculations, route math, event outcomes)
+- **hotfix/\*:** Regression test for the specific fix
+- **release/\*:** Full integration testing including Yandex SDK mock
 
 ### Test Types
-- **Unit Tests:** Individual component logic (GridGenerator, RicochetPhysics)
-- **Integration Tests:** Scene transitions, manager interactions
-- **UI Tests:** Button interactions, screen transitions
-- **Platform Tests:** Yandex SDK integration, save/load functionality
+- **Unit Tests:** Economy formulas, fuel calculations, route distance, event probability
+- **Integration Tests:** Scene transitions, save/load cycle, SDK wrapper
+- **Manual Tests:** Visual polish, mobile touch input, ad flow
 
-### Testing Tools
-- **Test Framework:** Jest (compatible with Cocos Creator)
-- **Mocking:** Jest mocks for Yandex SDK and external dependencies
-- **Coverage:** Minimum 70% for critical path components
-- **CI Integration:** GitHub Actions for automated test runs
+### Tools
+- **Test Framework:** Jest
+- **SDK Mocking:** Jest mocks for Yandex Games SDK
+- **CI:** GitHub Actions on PR to dev and main
 
 ## Security Gates
 
-### Pre-commit Hooks
-- **Type Checking:** TypeScript compilation without errors
-- **Linting:** ESLint with Cocos Creator rules
-- **Code Formatting:** Prettier consistent formatting
-- **Secret Detection:** Prevent accidental secret commits
+### Pre-commit
+- TypeScript compilation without errors
+- ESLint with no errors
+- No secrets committed (gitleaks or similar)
 
-### Pre-push Requirements
-- **All Tests Pass:** Unit and integration test suites
-- **Build Successful:** Cocos Creator build completes without errors
-- **Asset Validation:** Texture sizes optimized, audio formats correct
-
-### Production Deployment Checks
-- **Yandex SDK Compliance:** All required SDK calls implemented
-- **Asset Size Limits:** Total package within Yandex.Games limits
-- **Performance Metrics:** Frame rate targets met on target devices
-- **Platform Review Checklist:** All Yandex.Games requirements satisfied
+### Pre-push
+- All unit tests pass
+- Cocos Creator build succeeds
 
 ## Code Patterns
 
-### Design Patterns (To be filled during development)
-- **Singleton:** For manager classes (GameManager, ResourceManager)
-- **Component:** Cocos Creator entity-component architecture
-- **Observer:** Event system for loose coupling
-- **State Machine:** Game state management
-- **Factory:** Object creation (enemies, obstacles, cells)
+*Filled during development as patterns emerge.*
 
-### Naming Conventions
-- **Classes:** PascalCase (GameManager, ReconController)
-- **Methods/Functions:** camelCase (calculateRicochet, generateGrid)
-- **Variables:** camelCase (playerHealth, commandPoints)
-- **Constants:** UPPER_SNAKE_CASE (MAX_GRID_SIZE, DEFAULT_AMMO)
-- **Interfaces/Types:** PascalCase with "I" prefix or "Type" suffix (IPlayerData, EnemyType)
-
-### File Organization
-- **One component per file:** Follows Cocos Creator convention
-- **Related files grouped:** All recon scene scripts in `/scripts/recon/`
-- **Assets by type:** Textures, audio, configs in separate directories
-- **Test files colocated:** `*.test.ts` alongside source files
+### Established Conventions
+- **Classes:** PascalCase (`EconomyManager`, `TravelController`)
+- **Methods/Variables:** camelCase (`calculateFuel`, `tractionSlots`)
+- **Constants:** UPPER_SNAKE_CASE (`MAX_TRACTION_SLOTS`, `BASE_FUEL_CONSUMPTION`)
+- **Interfaces:** PascalCase (`PlayerData`, `ShipState`, `PlanetConfig`)
+- **One component per file**, colocated test files (`*.test.ts`)
 
 ## Business Rules
 
-### Gameplay Rules (To be validated during development)
-- **Resource Limits:** Maximum values and regeneration rules
-- **Difficulty Scaling:** Enemy count and type progression per level
-- **Achievement Criteria:** Specific conditions for unlock
-- **Upgrade Effects:** Numerical impact of each enhancement
-- **Scoring System:** Points calculation for leaderboards
+*Filled during development as specific values are tuned.*
 
-### Platform Compliance Rules
-- **Yandex.Games Requirements:** SDK initialization, loading screens, ad placements
-- **Performance Standards:** Target 60 FPS on mid-range devices
-- **Accessibility:** Color contrast, font sizes, input methods
-- **Localization:** Russian language support (future: English expansion)
-
-### Monetization Rules (Future)
-- **Ad Frequency:** Maximum ads per session, placement rules
-- **IAP Pricing:** Virtual currency pricing if implemented
-- **Reward Systems:** Ad reward balancing
-
----
-
-*Note: Code patterns and business rules sections will be filled during development as specific implementations emerge and patterns are established.*
+### Known Core Rules
+- Traction overflow (modules > slots) → ship cannot launch
+- Each filled traction slot: speed −5%, fuel consumption +8%
+- Hibernation skips travel time but skips all route events
+- Planet access blocked without required module type on board
+- Autopilot Pro uses Dijkstra for optimal route; basic autopilot shows fuel warning only
