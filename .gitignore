@@ -12,12 +12,14 @@ credentials.json
 secrets/
 
 # Cocos Creator (generated, do not commit)
-game/**/local/
-game/**/temp/
-game/**/library/
-game/**/build/
-game/**/.cache/
-game/**/.creator/
+game/local/
+game/temp/
+game/library/
+game/build/
+game/.cache/
+game/.creator/
+game/profiles/
+game/native/
 
 # Local settings & old files
 old/
