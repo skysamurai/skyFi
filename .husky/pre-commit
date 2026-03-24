@@ -3,9 +3,17 @@
 echo "Running pre-commit checks..."
 
 # 1. Secret scanning (gitleaks)
-if command -v gitleaks &> /dev/null; then
+GITLEAKS_BIN="gitleaks"
+if ! command -v gitleaks &> /dev/null; then
+  WINGET_PATH="/c/Users/skySamurai/AppData/Local/Microsoft/WinGet/Packages/Gitleaks.Gitleaks_Microsoft.Winget.Source_8wekyb3d8bbwe/gitleaks.exe"
+  if [ -f "$WINGET_PATH" ]; then
+    GITLEAKS_BIN="$WINGET_PATH"
+  fi
+fi
+
+if command -v "$GITLEAKS_BIN" &> /dev/null || [ -f "$GITLEAKS_BIN" ]; then
   echo "Running gitleaks..."
-  gitleaks protect --staged --redact --no-banner
+  "$GITLEAKS_BIN" protect --staged --redact --no-banner
   if [ $? -ne 0 ]; then
     echo "BLOCKED: gitleaks detected secrets. Remove them before committing."
     exit 1

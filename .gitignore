@@ -11,12 +11,19 @@ node_modules/
 credentials.json
 secrets/
 
-# Cocos Creator
-game/local/
-game/temp/
-game/library/
-game/build/
-game/.cache/
+# Cocos Creator (generated, do not commit)
+game/**/local/
+game/**/temp/
+game/**/library/
+game/**/build/
+game/**/.cache/
+game/**/.creator/
+
+# Local settings & old files
+old/
+old2/
+old3/
+.claude/settings.local.json
 
 # OS
 .DS_Store
