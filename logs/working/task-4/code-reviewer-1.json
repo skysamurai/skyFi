@@ -1,0 +1,75 @@
+{
+  "summary": "Wave 2 implementation is largely well-structured and follows project patterns. The cc mock, tsconfig, and jest config changes are correct. Two critical issues require fixes before merge: (1) the last onboarding screen's AdvanceButton does nothing — user cannot complete the visual novel without using Skip, and (2) CharacterCreationController._updateSilhouette is an empty stub with no @property bindings, making gender-silhouette swap impossible from the editor.",
+  "findings": [
+    {
+      "severity": "critical",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/managers/OnboardingManager.ts",
+      "line": 66,
+      "finding": "The last screen (index 3) AdvanceButton tap is a dead end. In onAdvanceTap(), the else-branch only calls _showScreen(this._currentScreen + 1) if _currentScreen < SCREEN_TEXTS.length - 1 (i.e. < 3). On screen 3 (index 3), the condition is false — nothing happens. The AdvanceButton is shown on screen 4 via _onTypewriterComplete but does not trigger navigation to CharacterCreation. The player can only exit via SkipButton.",
+      "suggestion": "In the else-branch of onAdvanceTap, add a final-screen path: if (_currentScreen === SCREEN_TEXTS.length - 1) { this.onSkip(); }. This reuses _ensureBalance and director.loadScene already implemented in onSkip, keeping the logic DRY and consistent."
+    },
+    {
+      "severity": "critical",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/ui/CharacterCreationController.ts",
+      "line": 119,
+      "finding": "_updateSilhouette is an empty stub. It is called on every gender selection (line 52) but performs no action. There are no @property fields on the component for male/female SpriteFrame assets — the editor comment says silhouettes are 'wired in the editor' but no bindable properties exist. Task-5 acceptance criteria explicitly require 'выбор пола → силуэт меняется'. This is not deferrable to the editor without matching @property declarations.",
+      "suggestion": "Add two @property(SpriteFrame) fields (e.g. maleSilhouette and femaleSilhouette), then implement _updateSilhouette to assign this.silhouette.spriteFrame = gender === 'male' ? this.maleSilhouette : this.femaleSilhouette. Requires importing SpriteFrame from 'cc' and adding SpriteFrame to the types/cc.d.ts and tests/__mocks__/cc.ts stubs."
+    },
+    {
+      "severity": "major",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/managers/OnboardingManager.ts",
+      "line": 121,
+      "finding": "balanceLabel.node.active is set to true in _onTypewriterComplete when on screen 3 but is never reset to false when _showScreen is called for other screens. If the player fast-forwards back (not possible here since screens only advance, but defensive code matters) or if screen order changes, the balance label will persist visible on wrong screens.",
+      "suggestion": "In _showScreen, before starting the typewriter, add this.balanceLabel.node.active = false to reset balance label visibility on each screen transition. This mirrors the advanceButton.node.active = false reset already present on line 90."
+    },
+    {
+      "severity": "major",
+      "file": "/c/yaGamesProg/skyFi/tests/unit/OnboardingManager.test.ts",
+      "line": 49,
+      "finding": "The first onSkip test ('rolls balance when called before screen 3') verifies that generateStartingBalance was called once but does not assert that director.loadScene was called with the correct arguments. If onSkip were to silently drop the scene transition, this test would still pass.",
+      "suggestion": "Add an assertion: expect(director.loadScene).toHaveBeenCalledWith('CharacterCreation', null, { balance: 1_000_000 }); — consistent with the second test case which already does check the loadScene call arguments."
+    },
+    {
+      "severity": "major",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/managers/OnboardingManager.ts",
+      "line": 104,
+      "finding": "In _startTypewriter, this.schedule registers a repeating callback that captures the text argument via closure. When onAdvanceTap fast-forwards (line 62), unscheduleAllCallbacks() is called, then _onTypewriterComplete() manually. In the Cocos runtime scheduler, if a scheduled callback is already queued for the current frame, unscheduleAllCallbacks may not prevent that pending invocation from executing — resulting in one extra character append to a string that was already fast-forwarded to full text. This is harmless for correctness (duplicating the last character or appending undefined to the string) but indicates an off-by-one risk.",
+      "suggestion": "After calling unscheduleAllCallbacks() in the fast-forward path, explicitly set this._charIndex = text.length to ensure the guard condition in the callback is true, preventing any stale callback from appending. Alternatively, add a guard at the top of the schedule callback: if (this._typewriterDone) return;."
+    },
+    {
+      "severity": "minor",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/managers/OnboardingManager.ts",
+      "line": 63,
+      "finding": "In the fast-forward path of onAdvanceTap, this.textLabel.string is set using SCREEN_TEXTS[this._currentScreen] — a direct array indexing without bounds guard. SCREEN_TEXTS has 4 elements (indices 0-3) and _currentScreen is controlled by _showScreen which only accepts values 0 to SCREEN_TEXTS.length-1. However, if SCREEN_TEXTS is ever modified without updating the guard logic, this could produce undefined.",
+      "suggestion": "Low risk given the current implementation. Consider extracting screen validation into a private _getScreenText(index: number) helper or adding an assertion if the array ever becomes configurable."
+    },
+    {
+      "severity": "minor",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/ui/CharacterCreationController.ts",
+      "line": 35,
+      "finding": "userData is typed as { balance?: number } via a local type assertion (as { balance?: number }). director.getScene() returns { userData: Record<string, unknown> } | null per types/cc.d.ts. The cast is safe here but bypasses TypeScript's structural check — if the scene contract changes, this cast will silently mis-type the field.",
+      "suggestion": "Import and use OnboardingState from Types.ts (which already defines { balance: number }) rather than an inline anonymous type: const userData = (scene?.userData ?? {}) as Partial<OnboardingState>. This creates an explicit reference to the agreed contract type and will surface type mismatches if OnboardingState evolves."
+    },
+    {
+      "severity": "minor",
+      "file": "/c/yaGamesProg/skyFi/game/assets/scripts/ui/CharacterCreationController.ts",
+      "line": 107,
+      "finding": "director.loadScene('MainMenu') is called without a null callback argument. The type declaration in types/cc.d.ts defines the second parameter as optional (onLaunched?: (() => void) | null), so this is type-safe. However, OnboardingManager.onSkip (line 77) explicitly passes null as the second argument for consistency. Inconsistent call style across the codebase.",
+      "suggestion": "Pass null explicitly: director.loadScene('MainMenu', null) — consistent with how OnboardingManager calls loadScene on line 77."
+    },
+    {
+      "severity": "minor",
+      "file": "/c/yaGamesProg/skyFi/tests/__mocks__/cc.ts",
+      "line": 17,
+      "finding": "Label extends Component but declares its own node = new Node() property (line 19), shadowing the identical node = new Node() already defined in Component (line 13). Same pattern for Sprite (line 23) and Button (line 28). This shadowing is harmless in Jest but adds confusion and could diverge from the real Cocos inheritance where node is defined once on Component.",
+      "suggestion": "Remove duplicate node declarations from Label, Sprite, Button, and EditBox mock classes — they inherit node from Component already."
+    },
+    {
+      "severity": "minor",
+      "file": "/c/yaGamesProg/skyFi/jest.config.js",
+      "line": 16,
+      "finding": "Coverage thresholds are set to 60% for branches, functions, and lines. For a TypeScript game project with strict mode, this is a minimal baseline. As the project grows, untested branches in economy and event systems are risky.",
+      "suggestion": "Consider raising thresholds to 80% as Wave 1/2 units accumulate. For the current feature scope 60% is acceptable given Cocos UI components are explicitly excluded from automated testing per tech-spec."
+    }
+  ]
+}

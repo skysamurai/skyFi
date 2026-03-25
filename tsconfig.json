@@ -8,6 +8,7 @@
     "skipLibCheck": true,
     "forceConsistentCasingInFileNames": true,
     "resolveJsonModule": true,
+    "experimentalDecorators": true,
     "outDir": "./dist",
     "rootDir": ".",
     "baseUrl": ".",
@@ -16,6 +17,7 @@
     }
   },
   "include": [
+    "types/**/*.d.ts",
     "game/assets/scripts/**/*.ts",
     "tests/**/*.ts"
   ],

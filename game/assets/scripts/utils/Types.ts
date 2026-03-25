@@ -5,7 +5,7 @@ export interface PlayerData {
   balance: number;
   name: string;
   gender: GenderType;
-  ship: ShipState;
+  ship: ShipState | null;
   modules: ModuleState[];
   cargo: CargoItem[];
   stations: StationState[];

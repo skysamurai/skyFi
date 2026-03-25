@@ -1,0 +1,35 @@
+{
+  "status": "needs_improvement",
+  "summary": "5 tests cover the core _ensureBalance idempotency contract and the no-re-roll path of onSkip correctly. The litmus test passes for all 5. Two issues reduce confidence: (1) Test 4 (onSkip before screen 3) omits the director.loadScene assertion, leaving the scene-transition half of onSkip entirely unverified in that branch. (2) The first test name and its actual assertion diverge from the TDD anchor intent — the anchor specifies 'does not roll before screen 3' (i.e., _showScreen(0) and _showScreen(1) do not trigger rolling), but the test only checks initial constructor state, which is a weaker claim. No critical or multiple-major issues; overall coverage of the core guard logic is sound.",
+  "findings": [
+    {
+      "severity": "major",
+      "category": "missing_coverage",
+      "location": "tests/unit/OnboardingManager.test.ts:49",
+      "issue": "Test 'onSkip::rolls balance when called before screen 3' verifies that generateStartingBalance is called but does not assert that director.loadScene is invoked with the rolled balance. onSkip has two responsibilities: ensure the balance and trigger the scene transition. Only the first is tested in this branch, so a regression that silently drops the director.loadScene call would go undetected.",
+      "recommendation": "After om.onSkip(), add: expect(director.loadScene).toHaveBeenCalledWith('CharacterCreation', null, { balance: 1_000_000 }). The mock return value is already 1_000_000 so no additional setup is needed. This mirrors what Test 5 does for the post-screen-3 branch."
+    },
+    {
+      "severity": "minor",
+      "category": "anti_pattern",
+      "location": "tests/unit/OnboardingManager.test.ts:26",
+      "issue": "Test name is 'does not roll before _ensureBalance is called' but the TDD anchor in task-4.md specifies 'does not roll before screen 3'. The current test only checks that the constructor leaves _rolledBalance at 0 and that the mock was not called — it does not verify that advancing to screen 1 or 2 (via onAdvanceTap / _showScreen) also does not trigger rolling. The constructor check is valid but it is a subset of the stated intent.",
+      "recommendation": "Either rename the test to 'initial state: _rolledBalance is 0 before any call' to honestly reflect what it checks, or extend it to also call onAdvanceTap() twice and confirm the mock remains uncalled. If the latter, note that onAdvanceTap internally calls _showScreen which accesses this.advanceButton.node.active — you would need to set om.advanceButton = new Button() (already available from the cc mock) in the factory function."
+    }
+  ],
+  "metrics": {
+    "filesReviewed": 4,
+    "litmusTest": {
+      "checked": 5,
+      "passed": 5,
+      "failed": 0
+    },
+    "coverageAssessment": "adequate",
+    "pyramidBalance": {
+      "unit": 5,
+      "integration": 0,
+      "e2e": 0,
+      "assessment": "healthy"
+    }
+  }
+}
