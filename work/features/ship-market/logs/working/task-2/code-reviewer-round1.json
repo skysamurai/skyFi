@@ -1,0 +1,41 @@
+{
+  "reviewer": "code-reviewer",
+  "task": "task-2",
+  "date": "2026-03-25",
+  "result": "PASS",
+  "files_reviewed": [
+    "game/assets/scripts/economy/ShipLotGenerator.ts",
+    "tests/unit/ShipLotGenerator.test.ts"
+  ],
+  "checklist": {
+    "pickCondition_returns_valid_ShipCondition": true,
+    "pickCondition_probabilities_30_50_20": true,
+    "generateDamage_new_all_max": true,
+    "generateDamage_incomplete_numeric_max_autopilot_70pct_false": true,
+    "generateDamage_used_engine_0.10_0.90": true,
+    "generateDamage_used_fuelSystem_0.10_0.90": true,
+    "generateDamage_used_cargoHold_0.20_0.80": true,
+    "generateDamage_used_armor_0.40_1.0": true,
+    "generateDamage_used_booleans_correct_probabilities": true,
+    "calculatePrice_new_equals_basePrice": true,
+    "calculatePrice_incomplete_0.65_0.80_range": true,
+    "calculatePrice_used_avg_damage_multiplier": true,
+    "calculatePrice_floor_30pct": true,
+    "calculatePrice_returns_integer": true,
+    "generate_returns_valid_ShipLot": true,
+    "no_cocos_imports": true,
+    "typecheck_passes": true,
+    "all_methods_static": true,
+    "randRange_helper_private_module_scope": true
+  },
+  "findings": [],
+  "notes": [
+    "All four static methods match the task spec signatures exactly: generate, pickCondition, generateDamage, calculatePrice.",
+    "randRange helper is module-scoped (not exported), which is correct — it is an internal utility.",
+    "Probability thresholds in pickCondition use cumulative approach (roll < 0.30, roll < 0.80) which correctly maps to 30%/50%/20%.",
+    "generateDamage for 'incomplete' correctly keeps all numeric fields at 1.0 and only randomizes autopilotUnit (70% false).",
+    "calculatePrice for 'used' correctly computes average of 4 numeric damage fields, applies random [0.85, 1.0] factor, floors at 0.30.",
+    "Math.round used for price output — ensures integer prices.",
+    "No Cocos (cc) imports present. Pure TypeScript module."
+  ]
+}
