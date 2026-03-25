@@ -40,7 +40,13 @@ See full concept: docs/CONCEPT.md
 ## Cocos Creator Instructions
 - ALWAYS write Cocos Editor instructions in maximum detail, step by step, as if explaining to a complete beginner.
 - Include: exact menu paths, button names, panel names, field names, property names.
-- Include screenshots hints like "you will see a panel on the right called Inspector".
+- Include hints like "you will see a panel on the right called Inspector".
 - Never assume the user knows where something is in Cocos Editor.
 - This applies to ALL Cocos-related tasks without exception, even if the user doesn't ask.
+- Project uses Cocos Creator **3.8.8** — always verify API/UI against this exact version before writing instructions.
+
+## Software Versions — Always Check
+- Before writing any tool/framework/engine instructions — verify against the actual version used in the project.
+- Project versions: Cocos Creator 3.8.8, TypeScript, Jest, ESLint (see package.json / architecture.md).
+- If unsure about a version-specific UI or API — search docs for that exact version, never guess.
 
