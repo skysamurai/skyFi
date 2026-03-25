@@ -32,6 +32,16 @@ type: reference
 - **2D over 3D:** Smaller bundle size (critical for Yandex Games load time limits), better performance on low-end mobile devices, faster art pipeline for solo developer
 - **Yandex Games SDK:** Required for platform monetization and social features
 
+## Canvas & Resolution Settings
+
+- **Design Resolution:** 1920 × 1080 (Full HD, landscape base)
+- **Canvas Fit Mode:** Fit Height — height always fills screen, width scales with aspect ratio
+- **Build Target:** Web Mobile — auto-resizes to browser window on desktop and mobile
+- **Orientations (mobile):** Portrait + Landscape Left + Landscape Right (all enabled)
+- **Safe Area:** `SafeAreaContainer` node with `SafeArea` component wraps all UI in every scene; `Background` stays outside (fills full screen including notch area)
+- **Widget pattern:** every UI element anchored to screen edges via Widget component — prevents layout breakage on orientation change
+- **Standard Widget margins (1080p):** buttons near edges use 30px margin; AdvanceButton bottom 80px; text labels left/right 120px
+
 ## Project Structure
 
 ```
