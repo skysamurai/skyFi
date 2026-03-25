@@ -2,7 +2,7 @@
 
 **Последнее обновление:** 2026-03-25
 **Текущая фаза:** Phase 1 — MVP
-**Текущая фича:** Onboarding — Wave 3 (Task 6: BootController)
+**Текущая фича:** Onboarding — Wave 4 (Task 7: Pre-deploy QA)
 
 ---
 
@@ -76,13 +76,13 @@
   - Сохранение PlayerData через SaveManager ✅
   - ⏸ Создать CharacterCreation.scene в Cocos Editor (вручную)
 
-#### Wave 3 🔄
-- 🔄 **Task 6** — BootController ← СЕЙЧАС
-  - Boot.scene routing: полный save → MainMenu, частичный → CharacterCreation, нет → Onboarding
-  - Установить Boot.scene как Launch Scene
+#### Wave 3 ✅
+- ✅ **Task 6** — BootController
+  - Boot.scene routing: полный save → MainMenu, частичный → CharacterCreation, нет → Onboarding ✅
+  - ⏸ Установить Boot.scene как Launch Scene (вручную в Cocos Editor)
 
-#### Wave 4 ⏸
-- ⏸ **Task 7** — Pre-deploy QA
+#### Wave 4 🔄
+- 🔄 **Task 7** — Pre-deploy QA ← СЕЙЧАС
   - Автотесты + ручной чеклист + QA отчёт
 
 ---
@@ -518,12 +518,12 @@
 ```
 [Phase 1]
  ✅ Инфраструктура
- 🔄 1. Onboarding       ← ЗДЕСЬ (Wave 1+2 ✅, Wave 3 в работе)
+ 🔄 1. Onboarding       ← ЗДЕСЬ (Waves 1–3 ✅, Wave 4 QA)
     ✅ Wave 1: Types, NameValidator, SaveManager, generateStartingBalance (40 тестов)
     ✅ Wave 2: OnboardingManager, CharacterCreationController (TypeScript)
-    🔄 Wave 3: BootController
-    ⏸ Wave 4: Pre-deploy QA
-    ⏸ Сцены в Cocos Editor (Onboarding.scene, CharacterCreation.scene)
+    ✅ Wave 3: BootController
+    🔄 Wave 4: Pre-deploy QA
+    ⏸ Сцены в Cocos Editor (Onboarding.scene, CharacterCreation.scene, Boot.scene Launch)
  ⬜ 2. Ship Market
  ⬜ 3. Module System
  ⬜ 4. Star Map
@@ -561,7 +561,7 @@ work/
         task-3.md  (generateStartingBalance) ✅
         task-4.md  (OnboardingManager)       ✅ (TS) / ⏸ (scene)
         task-5.md  (CharacterCreation)       ✅ (TS) / ⏸ (scene)
-        task-6.md  (BootController)          🔄
+        task-6.md  (BootController)          ✅
         task-7.md  (Pre-deploy QA)           ⏸
 docs/
   CONCEPT.md                       ✅ v0.4
