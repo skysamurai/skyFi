@@ -1,8 +1,8 @@
 # Project: SkyFi
 
 ## Language
-- Communicate with user, plans, plan-mode: Russian
-- Tech docs (code, context, rules, CLAUDE.md, skills): English
+- Communicate with user, plans, plan-mode: **Russian always, no exceptions**
+- Tech docs (code, comments, CLAUDE.md, skills, context files): English
 - AI prompts: English
 - User-facing docs (README): Russian
 
@@ -36,4 +36,11 @@ See full concept: docs/CONCEPT.md
 - NEVER push node_modules/ to GitHub
 - NEVER push .env files with secrets
 - Only push source code and configuration files
+
+## Cocos Creator Instructions
+- ALWAYS write Cocos Editor instructions in maximum detail, step by step, as if explaining to a complete beginner.
+- Include: exact menu paths, button names, panel names, field names, property names.
+- Include screenshots hints like "you will see a panel on the right called Inspector".
+- Never assume the user knows where something is in Cocos Editor.
+- This applies to ALL Cocos-related tasks without exception, even if the user doesn't ask.
 
