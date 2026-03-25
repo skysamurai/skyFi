@@ -21,6 +21,10 @@ game/.creator/
 game/profiles/
 game/native/
 
+# Temp folder — for sharing files and screenshots with Claude
+Temp/*
+!Temp/.gitkeep
+
 # Local settings & old files
 old/
 old2/

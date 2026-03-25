@@ -14,6 +14,11 @@ SkyFi — Space Logistics RPG for Yandex Games (desktop + mobile).
 Stack: Cocos Creator 3.x, TypeScript, 2D.
 See full concept: docs/CONCEPT.md
 
+## Temp Folder
+- `Temp/` — папка для обмена файлами со Claude. Пользователь кладёт туда скриншоты, файлы, изображения которые хочет показать.
+- При получении задачи — всегда проверяй есть ли файлы в `Temp/` которые могут быть релевантны.
+- Содержимое `Temp/` не коммитится в git (в .gitignore).
+
 ## Behavior
 - No "Great question!", no filler, no water.
 - NEVER use AskUserQuestion tool. Ask questions as plain text in chat instead.
