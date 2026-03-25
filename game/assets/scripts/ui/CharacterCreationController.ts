@@ -24,10 +24,8 @@ export default class CharacterCreationController extends Component {
   @property(EditBox) nameInput: EditBox = null!;
   // Inline hint (active=false by default, shown on invalid confirm attempt)
   @property(Label) hintLabel: Label = null!;
-  // Confirm button (interactable=false by default — visual indicator only)
+  // Confirm button — always interactable, validation happens in onConfirmAttempt
   @property(Button) confirmButton: Button = null!;
-  // Transparent touch area over the confirm button — always interactable
-  @property(Button) confirmTouchArea: Button = null!;
   // Shows the starting balance
   @property(Label) balanceLabel: Label = null!;
 
@@ -40,7 +38,6 @@ export default class CharacterCreationController extends Component {
 
     this.balanceLabel.string = this._balance.toLocaleString('ru-RU');
     this.hintLabel.node.active = false;
-    this.confirmButton.interactable = false;
   }
 
   /**
@@ -52,23 +49,22 @@ export default class CharacterCreationController extends Component {
     this._selectedGender = gender;
     this._updateSilhouette(gender);
     this.hintLabel.node.active = false;
-    this._updateConfirmState();
   }
 
   /**
    * Called by EditBox text-changed event.
-   * Strips emoji and updates confirm state.
+   * Strips emoji; hint is hidden on any change.
    */
   onNameChanged(): void {
     const stripped = this.nameInput.string.replace(EMOJI_REGEX, '');
     if (stripped !== this.nameInput.string) {
       this.nameInput.string = stripped;
     }
-    this._updateConfirmState();
+    this.hintLabel.node.active = false;
   }
 
   /**
-   * Called by the transparent touch area node (always active).
+   * Called by ConfirmButton click (always interactable).
    * If form is valid → confirm; otherwise show hint.
    */
   onConfirmAttempt(): void {
@@ -107,10 +103,6 @@ export default class CharacterCreationController extends Component {
 
     SaveManager.getInstance().savePlayerData(playerData);
     director.loadScene('MainMenu');
-  }
-
-  private _updateConfirmState(): void {
-    this.confirmButton.interactable = this._isFormValid();
   }
 
   private _isFormValid(): boolean {
