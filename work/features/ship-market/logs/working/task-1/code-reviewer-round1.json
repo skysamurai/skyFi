@@ -1,0 +1,36 @@
+{
+  "reviewer": "code-reviewer-1",
+  "task": "task-1",
+  "date": "2026-03-25",
+  "result": "PASS",
+  "files_reviewed": [
+    "game/assets/scripts/utils/Types.ts",
+    "game/assets/resources/configs/ships.json"
+  ],
+  "checklist": {
+    "ShipClass_exported": true,
+    "ShipCondition_exported": true,
+    "ShipDamage_exported": true,
+    "ShipLot_exported": true,
+    "ShipConfig_extended_all_fields": true,
+    "MARKET_HOP_COSTS_readonly_tuple": true,
+    "SHIP_PRICE_MIN_exported": true,
+    "SHIP_PRICE_MAX_exported": true,
+    "ships_json_count_20": true,
+    "ships_json_5_classes_x_4": true,
+    "price_ranges_valid": true,
+    "stats_grow_with_class": true,
+    "no_cocos_imports": true,
+    "typecheck_passes": true,
+    "lint_no_new_errors": true,
+    "no_breaking_changes": true
+  },
+  "findings": [],
+  "notes": [
+    "ShipConfig.autopilot changed from union type 'none'|'basic'|'pro' to boolean, matching tech-spec. ShipState retains the old string union for runtime state — no conflict.",
+    "ShipLot is defined before ShipConfig in source order (forward reference), but TypeScript handles this correctly within the same file.",
+    "All 20 ships validated: correct class distribution (4 per class), prices within specified ranges, all required fields present.",
+    "Stats progression is reasonable: speed, tankVolume, armor, cargoSlots, tractionSlots all increase with higher ship classes.",
+    "MARKET_HOP_COSTS uses 'as const' for readonly tuple — correct per spec."
+  ]
+}
