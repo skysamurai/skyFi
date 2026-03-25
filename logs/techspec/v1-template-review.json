@@ -1,0 +1,150 @@
+{
+  "status": "changes_required",
+  "findings": [
+    {
+      "severity": "critical",
+      "category": "frontmatter",
+      "issue": "Required frontmatter field `branch` is missing entirely.",
+      "fix": "Add `branch: feature/onboarding` (or the actual branch name) to the frontmatter block."
+    },
+    {
+      "severity": "critical",
+      "category": "frontmatter",
+      "issue": "Required frontmatter field `size` is missing from tech-spec. It exists in user-spec (size: M) but is absent from tech-spec frontmatter.",
+      "fix": "Add `size: M` to the tech-spec frontmatter."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Solution` is absent. The spec opens with `## Overview`, which is not the required section name.",
+      "fix": "Rename `## Overview` to `## Solution`, or add a separate `## Solution` section with a concise statement of the chosen approach."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Architecture` with required subsections `### What we're building/modifying` and `### How it works` is absent. The spec has `## Architecture Decisions` with free-form subsections instead.",
+      "fix": "Add `## Architecture` with the two required subsections. Existing Architecture Decisions content can be reorganized under `### How it works`; `### What we're building/modifying` should list the files created and modified."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Decisions` with the required Decision / Rationale / Alternatives format is absent. Architecture decisions are written as narrative prose inside `## Architecture Decisions` without the required structure.",
+      "fix": "Add a `## Decisions` section. For each architectural choice (two-scene split, OnboardingManager as Component, SaveManager as plain singleton, NameValidator as standalone module, no persistence during onboarding), add a block with Decision, Rationale, and Alternatives considered fields."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Dependencies` with subsections `### New packages` and `### Using existing` is absent.",
+      "fix": "Add `## Dependencies`. Under `### New packages` state explicitly 'None — no new npm packages'. Under `### Using existing` list the Cocos Creator APIs used (director, Component, Label, Sprite, EditBox, schedule) and Jest for tests."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Testing Strategy` is absent. The spec has a `## Testing Strategy` heading but it does not include `Feature size: S/M/L` as required by the template.",
+      "fix": "Add `Feature size: M` at the top of the Testing Strategy section."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Agent Verification Plan` with subsections `### Verification approach`, `### Per-task verification`, and `### Tools required` is absent. The spec has `## Verification Plan` as a flat table without the required structure.",
+      "fix": "Rename the section to `## Agent Verification Plan` and add the three required subsections. Map per-task verification entries to the corresponding implementation tasks."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Risks` is absent from the tech-spec. Risks exist only in the user-spec.",
+      "fix": "Add `## Risks` section to the tech-spec with a Risk + Mitigation table covering technical risks (Cocos localStorage access in private mode, Cocos scene userData type safety, emoji regex cross-browser compatibility, partial-save state machine correctness)."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Section `## Acceptance Criteria` is absent from the tech-spec.",
+      "fix": "Add `## Acceptance Criteria` to the tech-spec. These can reference or mirror the user-spec AC, with explicit mapping to which test (unit/manual) covers each criterion."
+    },
+    {
+      "severity": "critical",
+      "category": "tasks",
+      "issue": "All 6 implementation tasks are missing required fields: Skill, Reviewers, Verify, and `Files to read`. Tasks only have a `Files:` line listing files to modify.",
+      "fix": "For each task, add: `Skill:` (e.g. `code-writing`), `Reviewers:` (e.g. `code-reviewer`, `test-reviewer`), `Verify:` (concrete check command or `N/A` if no observable output), and `Files to read:` (context files like Types.ts for Tasks 2–6, GameMath.test.ts for Task 3)."
+    },
+    {
+      "severity": "critical",
+      "category": "structure",
+      "issue": "Implementation tasks are not organized by waves. All 6 tasks are in a flat numbered list with no wave grouping.",
+      "fix": "Organize tasks into dependency waves. Suggested: Wave 1: Task 1 (Types + NameValidator). Wave 2: Tasks 2 and 3 (SaveManager, generateStartingBalance) — parallel, no shared files. Wave 3: Tasks 4 and 5 (OnboardingManager, CharacterCreationController) — parallel. Wave 4: Task 6 (BootController)."
+    },
+    {
+      "severity": "critical",
+      "category": "standards",
+      "issue": "Tech-spec references `ShipMarket.scene` as the target scene after onboarding, but architecture.md lists `MainMenu.scene` as the main post-boot scene. There is no `ShipMarket.scene` in the architecture scene inventory.",
+      "fix": "Align the target scene name with architecture.md. Either update architecture.md to add `ShipMarket.scene` with an Architecture Decision explaining why it differs from `MainMenu.scene`, or change the tech-spec references to use `MainMenu.scene`."
+    },
+    {
+      "severity": "major",
+      "category": "task_quality",
+      "issue": "Task descriptions contain step-by-step implementation detail that belongs in task files, not in tech-spec. Examples: Task 1 spells out the exact NameValidator algorithm (trim → empty check → length < 2 → length > 20 → regex). Task 2 lists every method signature and behavior. Task 4 lists every node name, every @property binding, every private field, and every method's logic.",
+      "fix": "Each task description should state scope (what and why), not implementation steps. Trim each description to 3–5 sentences. Move algorithm details, method signatures, and field lists to task files created during decomposition."
+    },
+    {
+      "severity": "major",
+      "category": "task_quality",
+      "issue": "No task contains a TDD anchor section. The user explicitly requested TDD anchors on implementation tasks.",
+      "fix": "Add a `TDD Anchor:` field to each testable task (Tasks 1–4) specifying the test file and the key test case names that define the contract before implementation begins."
+    },
+    {
+      "severity": "major",
+      "category": "task_quality",
+      "issue": "Technical decisions are embedded in task descriptions instead of the Decisions section. Task 4 embeds the `_ensureBalance()` conditional logic rationale. Task 2 embeds the storage-key choice (`skyfi_player`). Task 3 embeds the formula inline.",
+      "fix": "Move decision rationale to `## Decisions` entries. Reference the decision from the task with a short label (e.g. 'See Decision: Balance roll timing')."
+    },
+    {
+      "severity": "major",
+      "category": "task_quality",
+      "issue": "Tasks 1, 2, 3, 4 each describe test case lists in detail (e.g. Task 1: '14+ edge cases: empty, spaces, trim, boundaries...'). Per template rules, Acceptance Criteria and detailed test specifications belong in task files.",
+      "fix": "Remove per-task test case lists from Implementation Tasks. Replace with a single reference: 'Tests specified in TDD anchor.' Keep the high-level summary in the Testing Strategy section."
+    },
+    {
+      "severity": "major",
+      "category": "structure",
+      "issue": "The `## Project Structure` section uses a fenced code block to list files. The validation requirement explicitly prohibits code blocks in the spec body; structure should be prose + file path references.",
+      "fix": "Replace the code block with a prose list using inline code for file paths (e.g. `game/assets/scripts/managers/SaveManager.ts` — localStorage singleton)."
+    },
+    {
+      "severity": "major",
+      "category": "verification",
+      "issue": "The Verification Plan maps criteria to verification methods, but several entries are non-actionable strings such as 'Manual: art asset check' and 'Manual: typewriter in OnboardingManager' without specifying what the verifier actually does or observes.",
+      "fix": "For each manual entry, add a concrete observable action: what the agent opens, what it taps, what it should see. Example: 'Manual: launch game in browser with empty localStorage → confirm Boot routes to Onboarding.scene, Screen 1 background sprite loads.' Alternatively document these in the `### Verification approach` subsection of `## Agent Verification Plan`."
+    },
+    {
+      "severity": "major",
+      "category": "verification",
+      "issue": "The `## Agent Verification Plan` subsection `### Per-task verification` is absent, so there is no mapping between individual implementation tasks and their verification steps. The current table maps AC items to test types but not to tasks.",
+      "fix": "Add per-task verification: for each of the 6 tasks, specify the concrete check that confirms the task is done (e.g. Task 1: `npx jest tests/unit/NameValidator.test.ts` exits 0; Task 3: `npx jest tests/unit/GameMath.test.ts -t generateStartingBalance` exits 0)."
+    },
+    {
+      "severity": "minor",
+      "category": "task_quality",
+      "issue": "Task 5 (CharacterCreationController) explicitly states 'No unit tests' with rationale 'thin Cocos UI component'. Task 6 (BootController) also has no unit tests. This is a reasonable position but it is not surfaced in the Testing Strategy section — the section does not acknowledge which components are intentionally not unit-tested and why.",
+      "fix": "Add a note in `## Testing Strategy` listing components excluded from unit tests and the rationale (Cocos environment dependency), so reviewers do not flag these as oversights."
+    },
+    {
+      "severity": "minor",
+      "category": "task_quality",
+      "issue": "Task 4 describes `OnboardingManager.test.ts` testing `_ensureBalance()` as a 'pure' method, but `_ensureBalance()` calls `generateStartingBalance()` which uses `Math.random()`. The test mocks `generateStartingBalance` — this dependency on a Jest mock of an imported function requires the module to be structured for mockability (named export, not inline call). This design assumption is not stated in the spec.",
+      "fix": "Add a note in the Task 4 description (or in Architecture Decisions) stating that `generateStartingBalance` must be an injectable/mockable dependency or imported as a named export from `GameMath` so Jest `jest.spyOn` or `jest.mock` can intercept it."
+    },
+    {
+      "severity": "minor",
+      "category": "standards",
+      "issue": "The skills-and-reviewers catalog file was not found at `~/.claude/skills/tech-spec-planning/references/skills-and-reviewers.md`. Task Skill and Reviewer values cannot be validated against the authoritative catalog.",
+      "fix": "Ensure the skills-and-reviewers reference file exists at the expected path, or add Skill and Reviewer values to tasks and validate them manually against the agents list in `.claude/agents/`."
+    },
+    {
+      "severity": "minor",
+      "category": "standards",
+      "issue": "architecture.md Data Flow section specifies that Boot performs 'Yandex SDK init → load player save → apply to GameManager'. The tech-spec BootController skips GameManager entirely and routes directly based on SaveManager. The relationship between SaveManager and GameManager is not addressed.",
+      "fix": "Add a note in Architecture Decisions or Dependencies explaining that GameManager is out of scope for this feature (not yet built) and SaveManager acts as the sole state authority for the onboarding MVP."
+    }
+  ],
+  "summary": "Changes required. The tech-spec has strong content (decisions are well-reasoned, verification plan covers all user-spec AC, data model is correct, naming follows conventions) but fails template compliance on multiple critical dimensions: frontmatter is missing `branch` and `size`; six required sections are absent or misnamed (Solution, Architecture with subsections, Decisions, Dependencies, Risks, Acceptance Criteria, Agent Verification Plan with subsections); implementation tasks lack Skill/Reviewers/Verify/TDD anchor fields and are not organized into waves; task descriptions contain implementation-level detail that belongs in task files; and one code block appears in the spec body. The scene naming mismatch (ShipMarket.scene vs MainMenu.scene from architecture.md) is a critical consistency issue that must be resolved before implementation begins."
+}
