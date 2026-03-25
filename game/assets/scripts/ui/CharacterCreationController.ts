@@ -102,7 +102,7 @@ export default class CharacterCreationController extends Component {
     };
 
     SaveManager.getInstance().savePlayerData(playerData);
-    director.loadScene('MainMenu');
+    director.loadScene('ShipMarket');
   }
 
   private _isFormValid(): boolean {

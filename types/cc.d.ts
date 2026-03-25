@@ -5,9 +5,14 @@
  * compile our source tree outside of Cocos Creator.
  */
 declare module 'cc' {
+  export class Color {
+    constructor(r: number, g: number, b: number, a?: number);
+  }
+
   export class Node {
     active: boolean;
     getComponent<T>(type: { new(): T }): T | null;
+    getChildByName(name: string): Node | null;
   }
 
   export class Component {
@@ -18,6 +23,7 @@ declare module 'cc' {
 
   export class Label extends Component {
     string: string;
+    color: Color;
   }
 
   export class SpriteFrame {}
@@ -34,6 +40,18 @@ declare module 'cc' {
     string: string;
     maxLength: number;
   }
+
+  export class JsonAsset {
+    json: unknown;
+  }
+
+  export class EventTouch {
+    target: Node;
+  }
+
+  export const resources: {
+    load(path: string, type: unknown, callback: (err: Error | null, asset: JsonAsset) => void): void;
+  };
 
   export const director: {
     loadScene(name: string, onLaunched?: (() => void) | null): void;
