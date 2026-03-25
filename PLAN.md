@@ -2,7 +2,7 @@
 
 **Последнее обновление:** 2026-03-25
 **Текущая фаза:** Phase 1 — MVP
-**Текущая фича:** Onboarding — Wave 4 (Task 7: Pre-deploy QA)
+**Текущая фича:** Ship Market (#2)
 
 ---
 
@@ -43,7 +43,7 @@
 
 ---
 
-### 1. Onboarding & Character Creation 🔄
+### 1. Onboarding & Character Creation ✅
 
 **Спека:** `work/features/onboarding/user-spec.md` + `tech-spec.md`
 **Задачи:** `work/features/onboarding/tasks/`
@@ -81,39 +81,34 @@
   - Boot.scene routing: полный save → MainMenu, частичный → CharacterCreation, нет → Onboarding ✅
   - ⏸ Установить Boot.scene как Launch Scene (вручную в Cocos Editor)
 
-#### Wave 4 🔄
-- 🔄 **Task 7** — Pre-deploy QA ← СЕЙЧАС
-  - Автотесты + ручной чеклист + QA отчёт
+#### Wave 4 ✅
+- ✅ **Task 7** — Pre-deploy QA
 
 ---
 
-### 2. Ship Market ⬜
+### 2. Ship Market 🔄 ← СЕЙЧАС
 
 **Зависит от:** Onboarding (#1)
+**Спека:** `work/features/ship-market/user-spec.md` + `tech-spec.md`
+**Задачи:** `work/features/ship-market/tasks/`
 
-#### Подготовка данных ⬜
-- ⬜ Создать `game/assets/resources/configs/ships.json` — 5 кораблей
-  - Поля: id, name, price, speed, tankVolume, fuelConsumption, tractionSlots, hasAutopilot, armorRating, cargoSlots, description
-  - Корабли от дешёвого (нет автопилота, мало слотов) до дорогого
+#### Wave 1 (параллельно) ⬜
+- ⬜ **Task 1** — Types & ships.json
+  - `ShipClass`, `ShipCondition`, `ShipDamage`, `ShipLot` в Types.ts
+  - `ships.json` — 20 кораблей (5 классов × 4 варианта, 500К–10М)
+- ⬜ **Task 2** — ShipLotGenerator
+  - Генерация лота: условие (new/used/incomplete), повреждения по системам, цена
+  - 10+ unit-тестов
+- ⬜ **Task 3** — ShipMarket (бизнес-логика)
+  - `generateLots()`, `canAfford()`, `purchase()`, `getHopCost()`
+  - Гарантия хотя бы 1 доступного лота
+  - 12+ unit-тестов
 
-#### Бизнес-логика ⬜
-- ⬜ Создать `game/assets/scripts/economy/ShipMarket.ts`
-  - Загрузка `ships.json` через Cocos Resources
-  - `getAvailableShips(): ShipConfig[]`
-  - `canAfford(ship, balance): boolean`
-  - `purchaseShip(ship, playerData): PlayerData`
-- ⬜ Добавить `ShipConfig` интерфейс в Types.ts
-- ⬜ Добавить `ship: ShipConfig | null` в PlayerData
-- ⬜ Unit-тесты: `canAfford`, `purchaseShip` — списание баланса, установка корабля
-
-#### UI ⬜
-- ⬜ Создать `ShipMarket.scene` в Cocos Editor
-- ⬜ `game/assets/scripts/ui/ShipMarketController.ts`
-  - Список карточек кораблей (scroll view)
-  - Карточка: спрайт, имя, характеристики, цена, кнопка "Купить"
-  - Кнопка неактивна если не хватает денег
-  - Показ текущего баланса
-  - После покупки → переход на экран модулей
+#### Wave 2 ⬜
+- ⬜ **Task 4** — ShipMarketController + ShipDetailController + ShipMarket.scene
+  - Список 3 карточек + панель детализации (в одной сцене)
+  - Хоп на другой рынок (бесплатно / 5К / 10К)
+  - После покупки → MainMenu (до Module System)
 
 ---
 
@@ -518,13 +513,8 @@
 ```
 [Phase 1]
  ✅ Инфраструктура
- 🔄 1. Onboarding       ← ЗДЕСЬ (Waves 1–3 ✅, Wave 4 QA)
-    ✅ Wave 1: Types, NameValidator, SaveManager, generateStartingBalance (40 тестов)
-    ✅ Wave 2: OnboardingManager, CharacterCreationController (TypeScript)
-    ✅ Wave 3: BootController
-    🔄 Wave 4: Pre-deploy QA
-    ⏸ Сцены в Cocos Editor (Onboarding.scene, CharacterCreation.scene, Boot.scene Launch)
- ⬜ 2. Ship Market
+ ✅ 1. Onboarding (40 тестов, все сцены)
+ 🔄 2. Ship Market ← СЕЙЧАС
  ⬜ 3. Module System
  ⬜ 4. Star Map
  ⬜ 5. Real-time Travel

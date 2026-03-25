@@ -52,5 +52,6 @@ export function calculateFuelRequired(distance: number, fuelConsumption: number)
  * Random starting balance in [BALANCE_MIN, BALANCE_MAX] (inclusive)
  */
 export function generateStartingBalance(): number {
-  return Math.floor(Math.random() * (BALANCE_MAX - BALANCE_MIN + 1)) + BALANCE_MIN;
+  const raw = Math.floor(Math.random() * (BALANCE_MAX - BALANCE_MIN + 1)) + BALANCE_MIN;
+  return Math.round(raw / 1000) * 1000;
 }
