@@ -1,0 +1,55 @@
+{
+  "reviewer": "code-reviewer",
+  "task": 3,
+  "round": 1,
+  "timestamp": "2026-03-25T00:00:00Z",
+  "verdict": "pass",
+  "summary": "ShipMarket.ts is clean, well-structured, follows all spec requirements. No Cocos imports, pure TS. All 4 methods match the spec signatures exactly.",
+  "findings": [
+    {
+      "severity": "info",
+      "file": "game/assets/scripts/economy/ShipMarket.ts",
+      "line": 15,
+      "description": "Fisher-Yates shuffle copies input array with spread before shuffling — good, does not mutate allConfigs.",
+      "action": "none"
+    },
+    {
+      "severity": "info",
+      "file": "game/assets/scripts/economy/ShipMarket.ts",
+      "line": 24,
+      "description": "Affordable fallback sorts a copy of allConfigs (spread used) — no mutation of input. Replaces lots[2] as specified in task.",
+      "action": "none"
+    },
+    {
+      "severity": "info",
+      "file": "game/assets/scripts/economy/ShipMarket.ts",
+      "line": 57,
+      "description": "Math.max(lot.damage.fuelSystem, 0.01) guards against division by zero — matches spec requirement.",
+      "action": "none"
+    },
+    {
+      "severity": "info",
+      "file": "game/assets/scripts/economy/ShipMarket.ts",
+      "line": 69,
+      "description": "purchase() uses spread operator for immutability — does not mutate input PlayerData. Matches spec.",
+      "action": "none"
+    },
+    {
+      "severity": "info",
+      "file": "game/assets/scripts/economy/ShipMarket.ts",
+      "line": 1,
+      "description": "No 'cc' imports anywhere — pure TypeScript as required.",
+      "action": "none"
+    }
+  ],
+  "checklist": {
+    "no_cocos_imports": true,
+    "generateLots_returns_3": true,
+    "generateLots_no_duplicates": true,
+    "generateLots_affordable_guarantee": true,
+    "purchase_immutable": true,
+    "purchase_damage_mapping_correct": true,
+    "getHopCost_correct": true,
+    "typecheck_passes": true
+  }
+}
