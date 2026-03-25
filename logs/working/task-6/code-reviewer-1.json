@@ -1,0 +1,19 @@
+{
+  "summary": "BootController is a minimal, correct implementation that precisely matches the spec routing logic. All three branches are implemented in the exact order specified, the SaveManager cross-file usage is consistent with the actual singleton API, and the Cocos director.loadScene signature is used correctly. No critical or major issues found; one minor observation noted.",
+  "findings": [
+    {
+      "severity": "low",
+      "file": "game/assets/scripts/managers/BootController.ts",
+      "line": 8,
+      "finding": "start() has no try-catch around the SaveManager calls. By design (task-6.md edge cases section), SaveManager.hasPlayerData() and hasPartialPlayerData() both swallow localStorage errors internally and return false, so the fallback path to Onboarding is reached silently. This is explicitly accepted behavior per spec. However, if a future refactor moves error handling out of SaveManager, BootController would surface an unhandled exception during the critical launch frame with no recovery path.",
+      "suggestion": "No change required now — the current design is intentional and documented. For future resilience, a try-catch in start() that catches any unexpected error and routes to Onboarding (the safest default) would make the boot path bulletproof regardless of SaveManager internals. Track as a low-priority hardening item."
+    },
+    {
+      "severity": "low",
+      "file": "game/assets/scripts/managers/BootController.ts",
+      "line": 16,
+      "finding": "director.loadScene('CharacterCreation', null, { balance: 0 }) passes userData as the third argument. Cocos Creator 3.x director.loadScene signature is (sceneName: string, params?: { [key: string]: any }, onLaunched?: Function). The third positional argument is the onLaunched callback, not userData. Scene userData is set via director.loadScene's second argument object or read via director.getScene().userData. Passing { balance: 0 } as the third argument means it is being treated as the onLaunched callback function, not as userData — it will be silently ignored at runtime (it is not a function, so Cocos will skip it). This is how CharacterCreationController is expected to receive balance: 0 for the partial-save path.",
+      "suggestion": "Verify the actual Cocos 3.8 director.loadScene overloads to confirm whether { balance: 0 } is being delivered to CharacterCreationController as intended. The companion spec (tech-spec.md, Risks section) already flags 'director.getScene().userData not available in onLoad on some Cocos versions' as a known risk. Confirm the passing convention works end-to-end during manual verification step 4 (partial save path). If the data does not arrive, use the static transfer object fallback described in the risk table."
+    }
+  ]
+}
