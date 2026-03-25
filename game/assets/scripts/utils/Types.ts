@@ -3,6 +3,8 @@
 
 export interface PlayerData {
   balance: number;
+  name: string;
+  gender: GenderType;
   ship: ShipState;
   modules: ModuleState[];
   cargo: CargoItem[];
@@ -88,8 +90,26 @@ export type ModuleType =
 
 export type LicenseLevel = 'basic' | 'advanced' | 'special';
 
+export type GenderType = 'male' | 'female';
+
+export interface ValidationResult {
+  valid: boolean;
+  reason?: 'empty' | 'too_short' | 'too_long' | 'invalid_chars';
+}
+
+export interface OnboardingState {
+  balance: number;
+}
+
+export interface OnboardingScreenConfig {
+  bgPath: string;
+  text: string;
+}
+
 export const MAX_TRACTION_SLOTS = 10;
 export const SPEED_PENALTY_PER_SLOT = 0.05;      // -5% per slot
 export const FUEL_PENALTY_PER_SLOT = 0.08;        // +8% per slot
 export const MIN_TRAVEL_TIME_SECONDS = 30;
 export const DISTANCE_MULTIPLIER = 1000;
+export const BALANCE_MIN = 800_000;
+export const BALANCE_MAX = 2_000_000;
