@@ -32,15 +32,16 @@ type: reference
 - **2D over 3D:** Smaller bundle size (critical for Yandex Games load time limits), better performance on low-end mobile devices, faster art pipeline for solo developer
 - **Yandex Games SDK:** Required for platform monetization and social features
 
-## Canvas & Resolution Settings
+## Canvas & Resolution Settings (Cocos Creator 3.8.8)
 
 - **Design Resolution:** 1920 × 1080 (Full HD, landscape base)
-- **Canvas Fit Mode:** Fit Height — height always fills screen, width scales with aspect ratio
+- **Set in:** Project Settings → General → Default canvas setting
+- **Canvas Fit Mode:** `fitHeight ✓`, `fitWidth ☐` — height locked at 1080, width scales with aspect ratio
 - **Build Target:** Web Mobile — auto-resizes to browser window on desktop and mobile
-- **Orientations (mobile):** Portrait + Landscape Left + Landscape Right (all enabled)
-- **Safe Area:** `SafeAreaContainer` node with `SafeArea` component wraps all UI in every scene; `Background` stays outside (fills full screen including notch area)
-- **Widget pattern:** every UI element anchored to screen edges via Widget component — prevents layout breakage on orientation change
-- **Standard Widget margins (1080p):** buttons near edges use 30px margin; AdvanceButton bottom 80px; text labels left/right 120px
+- **Orientations (mobile):** Portrait + Landscape Left + Landscape Right — set in Build panel per platform
+- **Safe Area:** add `SafeArea` component directly on Canvas node in each scene — CC3.8 handles it automatically via `sys.getSafeAreaRect()`, no wrapper node needed
+- **Widget Align Mode:** use `ON_WINDOW_RESIZE` for all UI elements (recalculates on window resize, not every frame)
+- **Standard Widget margins (1080p):** edge buttons 30px; AdvanceButton bottom 80px; text labels left/right 120px, bottom 180px
 
 ## Project Structure
 
