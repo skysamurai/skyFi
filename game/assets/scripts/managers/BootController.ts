@@ -1,5 +1,6 @@
 import { _decorator, Component, director } from 'cc';
 import SaveManager from './SaveManager';
+import { SceneData } from '../utils/SceneData';
 
 const { ccclass } = _decorator;
 
@@ -9,13 +10,14 @@ export default class BootController extends Component {
     const sm = SaveManager.getInstance();
 
     if (sm.hasPlayerData()) {
-      director.loadScene('MainMenu', null);
+      director.loadScene('MainMenu');
     } else if (sm.hasPartialPlayerData()) {
       // Partial save (crash mid character creation) — re-enter with balance: 0,
       // CharacterCreationController will re-roll a fresh balance.
-      director.loadScene('CharacterCreation', null, { balance: 0 });
+      SceneData.balance = 0;
+      director.loadScene('CharacterCreation');
     } else {
-      director.loadScene('Onboarding', null);
+      director.loadScene('Onboarding');
     }
   }
 }

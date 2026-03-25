@@ -1,6 +1,7 @@
 import { _decorator, Component, Label, Sprite, SpriteFrame, Button, EditBox, director } from 'cc';
-import { GenderType, OnboardingState, PlayerData } from '../utils/Types';
+import { GenderType, PlayerData } from '../utils/Types';
 import { validateName } from '../utils/NameValidator';
+import { SceneData } from '../utils/SceneData';
 import { generateStartingBalance } from '../utils/GameMath';
 import SaveManager from '../managers/SaveManager';
 
@@ -34,14 +35,8 @@ export default class CharacterCreationController extends Component {
   private _balance = 0;
 
   onLoad(): void {
-    const scene = director.getScene();
-    const userData = (scene?.userData ?? {}) as Partial<OnboardingState>;
-    this._balance = userData.balance ?? 0;
-
-    // Partial-save path or missing userData: re-roll balance
-    if (this._balance === 0) {
-      this._balance = generateStartingBalance();
-    }
+    this._balance = SceneData.balance || generateStartingBalance();
+    SceneData.balance = 0; // reset after reading to avoid stale value
 
     this.balanceLabel.string = this._balance.toLocaleString('ru-RU');
     this.hintLabel.node.active = false;
@@ -107,7 +102,7 @@ export default class CharacterCreationController extends Component {
     };
 
     SaveManager.getInstance().savePlayerData(playerData);
-    director.loadScene('MainMenu', null);
+    director.loadScene('MainMenu');
   }
 
   private _updateConfirmState(): void {

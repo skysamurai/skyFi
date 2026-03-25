@@ -36,12 +36,7 @@ declare module 'cc' {
   }
 
   export const director: {
-    loadScene(
-      name: string,
-      onLaunched?: (() => void) | null,
-      userData?: Record<string, unknown>
-    ): void;
-    getScene(): { userData: Record<string, unknown> } | null;
+    loadScene(name: string, onLaunched?: (() => void) | null): void;
   };
 
   export const _decorator: {

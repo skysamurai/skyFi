@@ -1,5 +1,6 @@
 import { _decorator, Component, Label, Sprite, Button, Node, director } from 'cc';
 import { generateStartingBalance } from '../utils/GameMath';
+import { SceneData } from '../utils/SceneData';
 
 const { ccclass, property } = _decorator;
 
@@ -75,7 +76,8 @@ export default class OnboardingManager extends Component {
   /** Called by SkipButton tap. Rolls balance if needed, transitions to CharacterCreation. */
   onSkip(): void {
     this._ensureBalance();
-    director.loadScene('CharacterCreation', null, { balance: this._rolledBalance });
+    SceneData.balance = this._rolledBalance;
+    director.loadScene('CharacterCreation');
   }
 
   private _showScreen(index: number): void {

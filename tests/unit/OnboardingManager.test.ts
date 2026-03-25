@@ -1,5 +1,6 @@
 import { generateStartingBalance } from '@scripts/utils/GameMath';
 import OnboardingManager from '@scripts/managers/OnboardingManager';
+import { SceneData } from '@scripts/utils/SceneData';
 
 jest.mock('@scripts/utils/GameMath', () => ({
   generateStartingBalance: jest.fn().mockReturnValue(1_000_000),
@@ -20,6 +21,7 @@ function makeInstance(): OnboardingManager {
 
 beforeEach(() => {
   jest.clearAllMocks();
+  SceneData.balance = 0;
 });
 
 describe('_ensureBalance', () => {
@@ -51,11 +53,8 @@ describe('onSkip', () => {
     // _rolledBalance is 0 — balance not yet rolled
     om.onSkip();
     expect(mockGenerateStartingBalance).toHaveBeenCalledTimes(1);
-    expect(director.loadScene).toHaveBeenCalledWith(
-      'CharacterCreation',
-      null,
-      { balance: 1_000_000 }
-    );
+    expect(SceneData.balance).toBe(1_000_000);
+    expect(director.loadScene).toHaveBeenCalledWith('CharacterCreation');
   });
 
   it('does not re-roll when called after screen 3', () => {
@@ -64,10 +63,7 @@ describe('onSkip', () => {
     om._rolledBalance = 1_500_000;
     om.onSkip();
     expect(mockGenerateStartingBalance).not.toHaveBeenCalled();
-    expect(director.loadScene).toHaveBeenCalledWith(
-      'CharacterCreation',
-      null,
-      { balance: 1_500_000 }
-    );
+    expect(SceneData.balance).toBe(1_500_000);
+    expect(director.loadScene).toHaveBeenCalledWith('CharacterCreation');
   });
 });
