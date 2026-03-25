@@ -2,7 +2,7 @@
 
 **Последнее обновление:** 2026-03-25
 **Текущая фаза:** Phase 1 — MVP
-**Текущая фича:** Onboarding & Character Creation (спеки готовы, задачи созданы)
+**Текущая фича:** Onboarding — Wave 3 (Task 6: BootController)
 
 ---
 
@@ -48,36 +48,36 @@
 **Спека:** `work/features/onboarding/user-spec.md` + `tech-spec.md`
 **Задачи:** `work/features/onboarding/tasks/`
 
-#### Wave 1 (параллельно) ⏸
-- ⏸ **Task 1** — Types & NameValidator
+#### Wave 1 (параллельно) ✅
+- ✅ **Task 1** — Types & NameValidator
   - Добавить `name`, `gender`, `GenderType`, `ValidationResult`, `OnboardingState`, `OnboardingScreenConfig`, `BALANCE_MIN`, `BALANCE_MAX` в Types.ts
   - Создать `NameValidator.ts` — `validateName()` с полной валидацией
-  - 13 unit-тестов (все граничные случаи)
+  - 13 unit-тестов ✅
 
-- ⏸ **Task 2** — SaveManager
+- ✅ **Task 2** — SaveManager
   - Plain TypeScript синглтон, инжектируемый storage
   - `hasPlayerData()`, `hasPartialPlayerData()`, `save`, `load`, `clear`
-  - 9 unit-тестов (roundtrip, null, corrupt, no-throw)
+  - 9 unit-тестов ✅
 
-- ⏸ **Task 3** — generateStartingBalance
+- ✅ **Task 3** — generateStartingBalance
   - Добавить в GameMath.ts
-  - 2 теста: диапазон 800K–2M, целое число
+  - 2 теста: диапазон 800K–2M, целое число ✅
 
-#### Wave 2 (параллельно) ⏸
-- ⏸ **Task 4** — OnboardingManager + Onboarding.scene
+#### Wave 2 (параллельно) ✅
+- ✅ **Task 4** — OnboardingManager + Onboarding.scene (TypeScript)
   - 4-экранная визуальная новелла в одной сцене
   - Typewriter-эффект, skip, roll баланса на Screen 3
-  - 5 unit-тестов для `_ensureBalance()`
-  - Создать сцену в Cocos Editor
+  - 5 unit-тестов для `_ensureBalance()` ✅
+  - ⏸ Создать Onboarding.scene в Cocos Editor (вручную)
 
-- ⏸ **Task 5** — CharacterCreationController + CharacterCreation.scene
-  - Выбор пола (силуэт), ввод имени, emoji blocking
+- ✅ **Task 5** — CharacterCreationController + CharacterCreation.scene (TypeScript)
+  - Выбор пола (силуэт + SpriteFrame), ввод имени, emoji blocking
   - Disabled confirm + inline hint
-  - Сохранение PlayerData через SaveManager
-  - Создать сцену в Cocos Editor
+  - Сохранение PlayerData через SaveManager ✅
+  - ⏸ Создать CharacterCreation.scene в Cocos Editor (вручную)
 
-#### Wave 3 ⏸
-- ⏸ **Task 6** — BootController
+#### Wave 3 🔄
+- 🔄 **Task 6** — BootController ← СЕЙЧАС
   - Boot.scene routing: полный save → MainMenu, частичный → CharacterCreation, нет → Onboarding
   - Установить Boot.scene как Launch Scene
 
@@ -518,7 +518,12 @@
 ```
 [Phase 1]
  ✅ Инфраструктура
- 🔄 1. Onboarding       ← ЗДЕСЬ (задачи созданы, реализация следующая)
+ 🔄 1. Onboarding       ← ЗДЕСЬ (Wave 1+2 ✅, Wave 3 в работе)
+    ✅ Wave 1: Types, NameValidator, SaveManager, generateStartingBalance (40 тестов)
+    ✅ Wave 2: OnboardingManager, CharacterCreationController (TypeScript)
+    🔄 Wave 3: BootController
+    ⏸ Wave 4: Pre-deploy QA
+    ⏸ Сцены в Cocos Editor (Onboarding.scene, CharacterCreation.scene)
  ⬜ 2. Ship Market
  ⬜ 3. Module System
  ⬜ 4. Star Map
@@ -551,12 +556,12 @@ work/
       tech-spec.md                 ✅
       decisions.md
       tasks/
-        task-1.md  (Types+NameValidator)     ⏸
-        task-2.md  (SaveManager)             ⏸
-        task-3.md  (generateStartingBalance) ⏸
-        task-4.md  (OnboardingManager)       ⏸
-        task-5.md  (CharacterCreation)       ⏸
-        task-6.md  (BootController)          ⏸
+        task-1.md  (Types+NameValidator)     ✅
+        task-2.md  (SaveManager)             ✅
+        task-3.md  (generateStartingBalance) ✅
+        task-4.md  (OnboardingManager)       ✅ (TS) / ⏸ (scene)
+        task-5.md  (CharacterCreation)       ✅ (TS) / ⏸ (scene)
+        task-6.md  (BootController)          🔄
         task-7.md  (Pre-deploy QA)           ⏸
 docs/
   CONCEPT.md                       ✅ v0.4
