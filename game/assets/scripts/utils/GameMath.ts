@@ -1,4 +1,6 @@
 import {
+  BALANCE_MAX,
+  BALANCE_MIN,
   DISTANCE_MULTIPLIER,
   FUEL_PENALTY_PER_SLOT,
   MIN_TRAVEL_TIME_SECONDS,
@@ -44,4 +46,11 @@ export function calculateTravelTime(distance: number, speed: number): number {
  */
 export function calculateFuelRequired(distance: number, fuelConsumption: number): number {
   return (distance / DISTANCE_MULTIPLIER) * fuelConsumption;
+}
+
+/**
+ * Random starting balance in [BALANCE_MIN, BALANCE_MAX] (inclusive)
+ */
+export function generateStartingBalance(): number {
+  return Math.floor(Math.random() * (BALANCE_MAX - BALANCE_MIN + 1)) + BALANCE_MIN;
 }

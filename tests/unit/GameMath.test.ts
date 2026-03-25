@@ -4,8 +4,9 @@ import {
   calculateTravelTime,
   effectiveFuelConsumption,
   effectiveSpeed,
+  generateStartingBalance,
 } from '@scripts/utils/GameMath';
-import { MIN_TRAVEL_TIME_SECONDS } from '@scripts/utils/Types';
+import { BALANCE_MAX, BALANCE_MIN, MIN_TRAVEL_TIME_SECONDS } from '@scripts/utils/Types';
 
 describe('calculateDistance', () => {
   it('returns 0 for same coordinates', () => {
@@ -64,5 +65,21 @@ describe('calculateFuelRequired', () => {
   it('calculates fuel for a route', () => {
     // distance 5000, consumption 2 per 1000 units → 10 fuel
     expect(calculateFuelRequired(5000, 2)).toBe(10);
+  });
+});
+
+describe('generateStartingBalance', () => {
+  it('always returns a value within [BALANCE_MIN, BALANCE_MAX]', () => {
+    for (let i = 0; i < 1000; i++) {
+      const result = generateStartingBalance();
+      expect(result).toBeGreaterThanOrEqual(BALANCE_MIN);
+      expect(result).toBeLessThanOrEqual(BALANCE_MAX);
+    }
+  });
+
+  it('always returns an integer', () => {
+    for (let i = 0; i < 100; i++) {
+      expect(Number.isInteger(generateStartingBalance())).toBe(true);
+    }
   });
 });
