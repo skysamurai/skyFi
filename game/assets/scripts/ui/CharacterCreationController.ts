@@ -43,8 +43,12 @@ export default class CharacterCreationController extends Component {
     this.confirmButton.interactable = false;
   }
 
-  /** Called by GenderMale button tap. */
-  onGenderSelect(gender: GenderType): void {
+  /**
+   * Called by GenderMale/GenderFemale button tap via Cocos click event.
+   * customEventData in the editor must be set to 'male' or 'female'.
+   * CC3 button events pass (event, customEventData) — gender arrives as second arg.
+   */
+  onGenderSelect(_evt: unknown, gender: GenderType): void {
     this._selectedGender = gender;
     this._updateSilhouette(gender);
     this.hintLabel.node.active = false;
