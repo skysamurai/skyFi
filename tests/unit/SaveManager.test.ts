@@ -37,6 +37,7 @@ describe('savePlayerData', () => {
       name: 'Alex',
       gender: 'male',
       balance: 1000000,
+      currentPlanet: 'earth',
       ship: {
         id: 'ship_01',
         name: 'Falcon',

@@ -8,9 +8,11 @@ import { ShipLot } from './Types';
 export class MarketSessionData {
   static lots: ShipLot[] = [];
   static hopCount: number = 0;
+  static currentPlanetId: string = 'earth';
 
   static clear(): void {
     MarketSessionData.lots = [];
     MarketSessionData.hopCount = 0;
+    MarketSessionData.currentPlanetId = 'earth';
   }
 }

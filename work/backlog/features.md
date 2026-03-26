@@ -90,6 +90,26 @@
 
 ---
 
+## 36. Galaxy Map — Solar System (Galaxy 1)
+**Priority:** Important
+**Status:** Idea
+**Description:** Interactive 2D map of Galaxy 1 (Solar System, 5 planets: Earth, Moon, Mars, Venus, Mercury). Player starts on Earth. Each planet has icons showing available services: ship market (60% of planets), ship shop (10%, min 1), repair dock (50%). Tap planet → travel or view services. Foundation for all inter-planet navigation.
+**Dependencies:** Star Map (#4)
+
+## 37. Galaxy Progression System
+**Priority:** Important
+**Status:** Idea
+**Description:** 5 galaxies total, unlocked sequentially by completing a construction objective in the current galaxy (build a Gate or Station). Galaxy connections are non-linear — e.g. Galaxy 1→2, 2→4 or 2→5, 4→3 or 4→5. Multiple unlock paths possible. Each galaxy has 10–30 planets with their own ship pool, services, and economy.
+**Dependencies:** Galaxy Map (#36)
+
+## 38. Galaxy-Specific Ships
+**Priority:** Important
+**Status:** Idea
+**Description:** Each galaxy has its own ship pool with unique visual style and special mechanics (TBD when reaching that galaxy). Galaxy 1 = 20 ships (current). Future galaxies add new ships with unique abilities/traits not available in earlier galaxies. Ships from earlier galaxies remain usable.
+**Dependencies:** Galaxy Progression (#37)
+
+---
+
 ## Phase 2 — Stations & Leaderboard
 
 ## 16. Full Star Map (3 Sectors, All Planets)
@@ -197,6 +217,13 @@
 **Priority:** Nice-to-have
 **Status:** Planned
 **Description:** Secret planets/anomalies unlock by completing specific conditions. First-discoverer bonus. Artifacts found in anomalies provide rare ship enhancements.
+
+## 35. Military Ship Class
+**Priority:** Nice-to-have
+**Status:** Idea
+**Description:** Add a dedicated military ship archetype to the ship market pool — high armor, built-in weapons and asteroid shield, moderate cargo. Role badge shown on market card. Fits players who prioritize protection over trade volume.
+
+---
 
 ## 34. Seasonal Events
 **Priority:** Nice-to-have

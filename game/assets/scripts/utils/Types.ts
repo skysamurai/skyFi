@@ -6,6 +6,7 @@ export interface PlayerData {
   name: string;
   gender: GenderType;
   ship: ShipState | null;
+  currentPlanet: string;
   modules: ModuleState[];
   cargo: CargoItem[];
   stations: StationState[];

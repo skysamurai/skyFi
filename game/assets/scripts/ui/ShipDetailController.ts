@@ -149,7 +149,8 @@ export class ShipDetailController extends Component {
 
     if (!ShipMarket.canAfford(this._currentLot, playerData.balance)) return;
 
-    const updated = ShipMarket.purchase(this._currentLot, playerData);
+    const purchased = ShipMarket.purchase(this._currentLot, playerData);
+    const updated = { ...purchased, currentPlanet: MarketSessionData.currentPlanetId };
     SaveManager.getInstance().savePlayerData(updated);
     MarketSessionData.clear();
     director.loadScene('MainMenu');

@@ -41,6 +41,7 @@ const makePlayerData = (balance: number): PlayerData => ({
   balance,
   name: 'Test',
   gender: 'male',
+  currentPlanet: 'earth',
   ship: null,
   modules: [],
   cargo: [],
@@ -209,12 +210,17 @@ describe('getHopCost', () => {
     expect(ShipMarket.getHopCost(0)).toBe(0);
   });
 
-  it('second hop costs 5000', () => {
-    expect(ShipMarket.getHopCost(1)).toBe(5_000);
+  it('second hop costs 10000', () => {
+    expect(ShipMarket.getHopCost(1)).toBe(10_000);
   });
 
-  it('third and beyond costs 10000', () => {
-    expect(ShipMarket.getHopCost(2)).toBe(10_000);
-    expect(ShipMarket.getHopCost(99)).toBe(10_000);
+  it('third hop is rewarded ad (-1)', () => {
+    expect(ShipMarket.getHopCost(2)).toBe(-1);
+    expect(ShipMarket.isHopRewardedAd(2)).toBe(true);
+  });
+
+  it('fourth hop and beyond is blocked', () => {
+    expect(ShipMarket.isHopBlocked(3)).toBe(true);
+    expect(ShipMarket.isHopBlocked(99)).toBe(true);
   });
 });

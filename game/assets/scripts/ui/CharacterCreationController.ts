@@ -88,6 +88,7 @@ export default class CharacterCreationController extends Component {
       gender,
       balance: this._balance,
       ship: null,
+      currentPlanet: 'earth',
       cargo: [],
       modules: [],
       stations: [],

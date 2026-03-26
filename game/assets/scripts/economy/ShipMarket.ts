@@ -75,12 +75,22 @@ export class ShipMarket {
 
   /**
    * Cost of Nth hop (0-indexed).
-   * 0 = free, 1 = 5000, 2+ = 10000
+   * 0 = free, 1 = 5000, 2 = ad (rewarded), 3+ = blocked
    */
   static getHopCost(hopIndex: number): number {
     if (hopIndex === 0) return 0;
-    if (hopIndex === 1) return 5_000;
-    return 10_000;
+    if (hopIndex === 1) return 10_000;
+    return -1; // -1 = rewarded ad
+  }
+
+  /** Returns true if this hop requires watching a rewarded ad. */
+  static isHopRewardedAd(hopIndex: number): boolean {
+    return hopIndex === 2;
+  }
+
+  /** Returns true if no more hops are available. */
+  static isHopBlocked(hopIndex: number): boolean {
+    return hopIndex > 2;
   }
 }
 

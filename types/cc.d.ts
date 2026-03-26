@@ -9,11 +9,29 @@ declare module 'cc' {
     constructor(r: number, g: number, b: number, a?: number);
   }
 
+  export class Vec3 {
+    constructor(x?: number, y?: number, z?: number);
+    x: number;
+    y: number;
+    z: number;
+  }
+
   export class Node {
     active: boolean;
+    position: Vec3;
     getComponent<T>(type: { new(): T }): T | null;
     getChildByName(name: string): Node | null;
+    setPosition(x: number, y: number, z: number): void;
+    setPosition(pos: Vec3): void;
   }
+
+  export interface TweenAction<T> {
+    to(duration: number, props: Partial<T>): TweenAction<T>;
+    call(callback: () => void): TweenAction<T>;
+    start(): TweenAction<T>;
+  }
+
+  export function tween<T extends object>(target: T): TweenAction<T>;
 
   export class Component {
     node: Node;

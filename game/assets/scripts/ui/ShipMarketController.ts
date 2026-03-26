@@ -4,10 +4,14 @@ import {
   Node,
   Button,
   Label,
+  Sprite,
+  SpriteFrame,
   resources,
   JsonAsset,
   EventTouch,
   Color,
+  tween,
+  Vec3,
 } from 'cc';
 import { ShipConfig, ShipLot } from '../utils/Types';
 import { ShipMarket } from '../economy/ShipMarket';
@@ -44,7 +48,29 @@ export class ShipMarketController extends Component {
   @property(ShipDetailController)
   detailController: ShipDetailController = null!;
 
+  @property(Label)
+  balanceLabel: Label = null!;
+
+  @property(Node)
+  bgCurrent: Node = null!;
+
+  @property(Node)
+  bgNext: Node = null!;
+
+  /**
+   * Background images: index 0 = Earth (always first),
+   * index 1-4 = Moon, Mars, Mercury, Venus (2 picked randomly on load).
+   */
+  @property([SpriteFrame])
+  marketBackgrounds: SpriteFrame[] = [];
+
+  /** Planet IDs matching marketBackgrounds order: earth, moon, mars, mercury, venus. */
+  private static readonly PLANET_IDS = ['earth', 'moon', 'mars', 'mercury', 'venus'];
+
   private _allConfigs: ShipConfig[] = [];
+  private _hopBackgrounds: SpriteFrame[] = [];
+  private _hopPlanetIds: string[] = [];
+  private _isAnimating: boolean = false;
 
   onLoad(): void {
     resources.load('configs/ships', JsonAsset, (err, asset) => {
@@ -58,8 +84,10 @@ export class ShipMarketController extends Component {
       const balance = playerData?.balance ?? 0;
 
       MarketSessionData.lots = ShipMarket.generateLots(this._allConfigs, balance);
+      this._initHopBackgrounds();
       this._renderLots();
       this._updateHopButton();
+      this._updateBalanceLabel();
     });
   }
 
@@ -121,40 +149,129 @@ export class ShipMarketController extends Component {
 
   /** Called by HopButton click event. */
   onHopTap(): void {
+    if (ShipMarket.isHopBlocked(MarketSessionData.hopCount)) return;
+
+    if (ShipMarket.isHopRewardedAd(MarketSessionData.hopCount)) {
+      // TODO: show rewarded ad via Yandex SDK, then call _doHop(0)
+      this._doHop(0);
+      return;
+    }
+
     const hopCost = ShipMarket.getHopCost(MarketSessionData.hopCount);
     const playerData = SaveManager.getInstance().loadPlayerData();
     if (!playerData) return;
-
     if (playerData.balance < hopCost) return;
 
-    // Deduct hop cost
     if (hopCost > 0) {
       const updated = { ...playerData, balance: playerData.balance - hopCost };
       SaveManager.getInstance().savePlayerData(updated);
     }
 
-    MarketSessionData.hopCount++;
-    MarketSessionData.lots = ShipMarket.generateLots(
-      this._allConfigs,
-      playerData.balance - hopCost,
-    );
+    this._doHop(hopCost);
+  }
 
-    this._renderLots();
-    this._updateHopButton();
+  /** Pick 3 random backgrounds from planets 1-4, build hop sequence: [earth, rnd1, rnd2, rnd3]. */
+  private _initHopBackgrounds(): void {
+    if (this.marketBackgrounds.length < 2) {
+      this._hopBackgrounds = [...this.marketBackgrounds];
+      this._hopPlanetIds = ShipMarketController.PLANET_IDS.slice(0, this.marketBackgrounds.length);
+      return;
+    }
+    const pool = this.marketBackgrounds.slice(1); // exclude Earth (index 0)
+    const planetPool = ShipMarketController.PLANET_IDS.slice(1);
+    // Fisher-Yates shuffle — same indices for both arrays
+    for (let i = pool.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [pool[i], pool[j]] = [pool[j], pool[i]];
+      [planetPool[i], planetPool[j]] = [planetPool[j], planetPool[i]];
+    }
+    this._hopBackgrounds = [this.marketBackgrounds[0], pool[0], pool[1], pool[2]];
+    this._hopPlanetIds = [ShipMarketController.PLANET_IDS[0], planetPool[0], planetPool[1], planetPool[2]];
+  }
+
+  private _doHop(deductedCost: number): void {
+    const playerData = SaveManager.getInstance().loadPlayerData();
+    const balance = (playerData?.balance ?? 0) - deductedCost;
+
+    MarketSessionData.hopCount++;
+    MarketSessionData.lots = ShipMarket.generateLots(this._allConfigs, balance);
+
+    const direction: 1 | -1 = Math.random() < 0.5 ? 1 : -1;
+    const nextBg = this._hopBackgrounds[MarketSessionData.hopCount] ?? null;
+    this._slideBackground(direction, nextBg, () => {
+      MarketSessionData.currentPlanetId = this._hopPlanetIds[MarketSessionData.hopCount] ?? 'earth';
+      this._renderLots();
+      this._updateHopButton();
+      this._updateBalanceLabel();
+    });
+  }
+
+  /**
+   * Slides bgCurrent out and bgNext in.
+   * direction: 1 = new bg comes from right, -1 = from left.
+   */
+  private _slideBackground(direction: 1 | -1, nextFrame: SpriteFrame | null, onComplete?: () => void): void {
+    if (this._isAnimating) return;
+    this._isAnimating = true;
+
+    const SCREEN_W = 1920;
+
+    // Set next background sprite
+    if (nextFrame) {
+      const sprite = this.bgNext.getComponent(Sprite);
+      if (sprite) sprite.spriteFrame = nextFrame;
+    }
+
+    // Position bgNext off-screen
+    this.bgNext.setPosition(new Vec3(SCREEN_W * direction, 0, 0));
+    this.bgNext.active = true;
+
+    const duration = 0.4;
+
+    tween(this.bgCurrent)
+      .to(duration, { position: new Vec3(-SCREEN_W * direction, 0, 0) })
+      .call(() => { this.bgCurrent.active = false; })
+      .start();
+
+    tween(this.bgNext)
+      .to(duration, { position: new Vec3(0, 0, 0) })
+      .call(() => {
+        // Swap current and next
+        const temp = this.bgCurrent;
+        this.bgCurrent = this.bgNext;
+        this.bgNext = temp;
+        this._isAnimating = false;
+        onComplete?.();
+      })
+      .start();
   }
 
   /** Update hop button label and interactable state. */
   private _updateHopButton(): void {
-    const nextCost = ShipMarket.getHopCost(MarketSessionData.hopCount);
+    const hopIndex = MarketSessionData.hopCount;
     const playerData = SaveManager.getInstance().loadPlayerData();
     const balance = playerData?.balance ?? 0;
 
-    if (nextCost === 0) {
-      this.hopCostLabel.string = 'Бесплатно';
-    } else {
-      this.hopCostLabel.string = `${nextCost.toLocaleString('ru-RU')} ₽`;
+    if (ShipMarket.isHopBlocked(hopIndex)) {
+      this.hopButton.node.active = false;
+      return;
     }
 
-    this.hopButton.interactable = balance >= nextCost;
+    if (ShipMarket.isHopRewardedAd(hopIndex)) {
+      this.hopCostLabel.string = 'Смотреть рекламу';
+      this.hopButton.interactable = true;
+      return;
+    }
+
+    const cost = ShipMarket.getHopCost(hopIndex);
+    this.hopCostLabel.string = cost === 0 ? 'Бесплатно' : `${cost.toLocaleString('ru-RU')} ₽`;
+    this.hopButton.interactable = balance >= cost;
+  }
+
+  /** Update balance label. */
+  private _updateBalanceLabel(): void {
+    const playerData = SaveManager.getInstance().loadPlayerData();
+    const balance = playerData?.balance ?? 0;
+    this.balanceLabel.string = `Баланс: ${balance.toLocaleString('ru-RU')} ₽`;
   }
 }
