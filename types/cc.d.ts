@@ -45,7 +45,11 @@ declare module 'cc' {
     color: Color;
   }
 
-  export class SpriteFrame {}
+  export class Texture2D {}
+
+  export class SpriteFrame {
+    texture: Texture2D;
+  }
 
   export class Sprite extends Component {
     spriteFrame: SpriteFrame | null;
