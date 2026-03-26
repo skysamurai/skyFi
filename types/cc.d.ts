@@ -35,6 +35,7 @@ declare module 'cc' {
 
   export class Component {
     node: Node;
+    isValid: boolean;
     schedule(callback: () => void, interval: number): void;
     unscheduleAllCallbacks(): void;
   }
@@ -68,7 +69,7 @@ declare module 'cc' {
   }
 
   export const resources: {
-    load(path: string, type: unknown, callback: (err: Error | null, asset: JsonAsset) => void): void;
+    load(path: string, type: unknown, callback: (err: Error | null, asset: unknown) => void): void;
   };
 
   export const director: {

@@ -1,4 +1,4 @@
-import { _decorator, Component, Label, Button, Node, Color, director } from 'cc';
+import { _decorator, Component, Label, Button, Node, Color, director, Sprite, SpriteFrame, resources } from 'cc';
 import { ShipLot } from '../utils/Types';
 import { ShipMarket } from '../economy/ShipMarket';
 import { MarketSessionData } from '../utils/MarketSessionData';
@@ -55,6 +55,9 @@ export class ShipDetailController extends Component {
   @property(Label)
   conditionLabel: Label = null!;
 
+  @property(Node)
+  shipImageNode: Node = null!;
+
   private _currentLot: ShipLot | null = null;
   private _marketListPanel: Node | null = null;
 
@@ -72,6 +75,18 @@ export class ShipDetailController extends Component {
 
     this.shipNameLabel.string = cfg.name;
     this.priceLabel.string = `${lot.price.toLocaleString('ru-RU')} ₽`;
+
+    // Load ship image dynamically
+    if (this.shipImageNode) {
+      const sprite = this.shipImageNode.getComponent(Sprite);
+      if (sprite) {
+        resources.load(`ships/${cfg.id}`, SpriteFrame, (err, asset) => {
+          if (!err && sprite.isValid) {
+            sprite.spriteFrame = asset as SpriteFrame;
+          }
+        });
+      }
+    }
 
     const conditionText = CONDITION_LABELS[lot.condition] ?? lot.condition;
     this.conditionLabel.string = conditionText;

@@ -131,6 +131,19 @@ export class ShipMarketController extends Component {
           ? new Color(255, 200, 60, 255)
           : new Color(255, 80, 80, 255);
     setLabel('ConditionBadge', conditionText, conditionColor);
+
+    // Load ship image dynamically
+    const imageNode = node.getChildByName('ShipImage');
+    if (imageNode) {
+      const sprite = imageNode.getComponent(Sprite);
+      if (sprite) {
+        resources.load(`ships/${lot.config.id}`, SpriteFrame, (err, asset) => {
+          if (!err && sprite.isValid) {
+            sprite.spriteFrame = asset as SpriteFrame;
+          }
+        });
+      }
+    }
   }
 
   /**
