@@ -80,7 +80,7 @@ export class ShipDetailController extends Component {
     if (this.shipImageNode) {
       const sprite = this.shipImageNode.getComponent(Sprite);
       if (sprite) {
-        resources.load(`ships/${cfg.id}`, SpriteFrame, (err, asset) => {
+        resources.load(`ships/${cfg.id}/spriteFrame`, SpriteFrame, (err, asset) => {
           if (!err && sprite.isValid) {
             sprite.spriteFrame = asset as SpriteFrame;
           }

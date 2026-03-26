@@ -137,7 +137,7 @@ export class ShipMarketController extends Component {
     if (imageNode) {
       const sprite = imageNode.getComponent(Sprite);
       if (sprite) {
-        resources.load(`ships/${lot.config.id}`, SpriteFrame, (err, asset) => {
+        resources.load(`ships/${lot.config.id}/spriteFrame`, SpriteFrame, (err, asset) => {
           if (!err && sprite.isValid) {
             sprite.spriteFrame = asset as SpriteFrame;
           }
