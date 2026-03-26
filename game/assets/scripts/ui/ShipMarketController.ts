@@ -139,7 +139,12 @@ export class ShipMarketController extends Component {
       const sprite = imageNode.getComponent(Sprite);
       if (sprite) {
         resources.load(`ships/${lot.config.id}`, Texture2D, (err, asset) => {
-          if (!err && sprite.isValid) {
+          if (err) {
+            console.error(`[ShipMarket] load failed for ${lot.config.id}:`, err);
+            return;
+          }
+          console.log(`[ShipMarket] loaded ${lot.config.id}:`, asset);
+          if (sprite.isValid) {
             const sf = new SpriteFrame();
             sf.texture = asset as Texture2D;
             sprite.spriteFrame = sf;
