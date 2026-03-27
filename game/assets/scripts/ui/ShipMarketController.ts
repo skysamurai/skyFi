@@ -6,7 +6,6 @@ import {
   Label,
   Sprite,
   SpriteFrame,
-  Texture2D,
   resources,
   JsonAsset,
   EventTouch,
@@ -138,16 +137,9 @@ export class ShipMarketController extends Component {
     if (imageNode) {
       const sprite = imageNode.getComponent(Sprite);
       if (sprite) {
-        resources.load(`ships/${lot.config.id}`, Texture2D, (err, asset) => {
-          if (err) {
-            console.error(`[ShipMarket] load failed for ${lot.config.id}:`, err);
-            return;
-          }
-          console.log(`[ShipMarket] loaded ${lot.config.id}:`, asset);
-          if (sprite.isValid) {
-            const sf = new SpriteFrame();
-            sf.texture = asset as Texture2D;
-            sprite.spriteFrame = sf;
+        resources.load(`ships/${lot.config.id}`, SpriteFrame, (err, asset) => {
+          if (!err && sprite.isValid) {
+            sprite.spriteFrame = asset as SpriteFrame;
           }
         });
       }

@@ -1,4 +1,4 @@
-import { _decorator, Component, Label, Button, Node, Color, director, Sprite, SpriteFrame, Texture2D, resources } from 'cc';
+import { _decorator, Component, Label, Button, Node, Color, director, Sprite, SpriteFrame, resources } from 'cc';
 import { ShipLot } from '../utils/Types';
 import { ShipMarket } from '../economy/ShipMarket';
 import { MarketSessionData } from '../utils/MarketSessionData';
@@ -80,11 +80,9 @@ export class ShipDetailController extends Component {
     if (this.shipImageNode) {
       const sprite = this.shipImageNode.getComponent(Sprite);
       if (sprite) {
-        resources.load(`ships/${cfg.id}`, Texture2D, (err, asset) => {
+        resources.load(`ships/${cfg.id}`, SpriteFrame, (err, asset) => {
           if (!err && sprite.isValid) {
-            const sf = new SpriteFrame();
-            sf.texture = asset as Texture2D;
-            sprite.spriteFrame = sf;
+            sprite.spriteFrame = asset as SpriteFrame;
           }
         });
       }
