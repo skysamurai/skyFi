@@ -33,9 +33,9 @@ export class ShipLotGenerator {
         fuelSystem: 1.0,
         cargoHold: 1.0,
         armor: 1.0,
-        asteroidShield: true,
-        weapons: true,
-        autopilotUnit: Math.random() >= 0.70, // false in 70% of cases
+        asteroidShield: false,                 // always missing — ship is not fully equipped
+        weapons: Math.random() >= 0.50,        // false in 50% of cases
+        autopilotUnit: Math.random() >= 0.70,  // false in 70% of cases
       };
     }
 

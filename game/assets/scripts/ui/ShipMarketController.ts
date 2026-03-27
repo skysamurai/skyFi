@@ -67,10 +67,38 @@ export class ShipMarketController extends Component {
   /** Planet IDs matching marketBackgrounds order: earth, moon, mars, mercury, venus. */
   private static readonly PLANET_IDS = ['earth', 'moon', 'mars', 'mercury', 'venus'];
 
+  /** Ship IDs in the same order as newSprites / usedSprites / incompleteSprites arrays. */
+  private static readonly SHIP_IDS = [
+    'scavenger_01', 'scavenger_02', 'scavenger_03', 'scavenger_04',
+    'courier_01',   'courier_02',   'courier_03',   'courier_04',
+    'trader_01',    'trader_02',    'trader_03',    'trader_04',
+    'veteran_01',   'veteran_02',   'veteran_03',   'veteran_04',
+    'flagship_01',  'flagship_02',  'flagship_03',  'flagship_04',
+  ];
+
+  @property([SpriteFrame])
+  newSprites: SpriteFrame[] = [];
+
+  @property([SpriteFrame])
+  usedSprites: SpriteFrame[] = [];
+
+  @property([SpriteFrame])
+  incompleteSprites: SpriteFrame[] = [];
+
   private _allConfigs: ShipConfig[] = [];
   private _hopBackgrounds: SpriteFrame[] = [];
   private _hopPlanetIds: string[] = [];
   private _isAnimating: boolean = false;
+
+  private _getSpriteFor(shipId: string, condition: string): SpriteFrame | null {
+    const idx = ShipMarketController.SHIP_IDS.indexOf(shipId);
+    if (idx === -1) return null;
+    const arr =
+      condition === 'used' ? this.usedSprites
+      : condition === 'incomplete' ? this.incompleteSprites
+      : this.newSprites;
+    return arr[idx] ?? null;
+  }
 
   onLoad(): void {
     resources.load('configs/ships', JsonAsset, (err, asset) => {
@@ -83,7 +111,7 @@ export class ShipMarketController extends Component {
       const playerData = SaveManager.getInstance().loadPlayerData();
       const balance = playerData?.balance ?? 0;
 
-      MarketSessionData.lots = ShipMarket.generateLots(this._allConfigs, balance);
+      MarketSessionData.lots = ShipMarket.generateLots(this._allConfigs, balance, [], MarketSessionData.hopCount === 0);
       this._initHopBackgrounds();
       this._renderLots();
       this._updateHopButton();
@@ -132,16 +160,12 @@ export class ShipMarketController extends Component {
           : new Color(255, 80, 80, 255);
     setLabel('ConditionBadge', conditionText, conditionColor);
 
-    // Load ship image dynamically
+    // Set ship image from pre-bound sprite arrays (always assign, even null — clears old sprite)
     const imageNode = node.getChildByName('ShipImage');
     if (imageNode) {
       const sprite = imageNode.getComponent(Sprite);
       if (sprite) {
-        resources.load(`ships/${lot.config.id}`, SpriteFrame, (err, asset) => {
-          if (!err && sprite.isValid) {
-            sprite.spriteFrame = asset as SpriteFrame;
-          }
-        });
+        sprite.spriteFrame = this._getSpriteFor(lot.config.id, lot.condition);
       }
     }
   }
@@ -155,7 +179,9 @@ export class ShipMarketController extends Component {
     const lots = MarketSessionData.lots;
     if (index < 0 || index >= lots.length) return;
 
-    this.detailController.showLot(lots[index], this.marketListPanel);
+    const lot = lots[index];
+    const sprite = this._getSpriteFor(lot.config.id, lot.condition);
+    this.detailController.showLot(lot, this.marketListPanel, sprite);
     this.marketListPanel.active = false;
     this.detailPanel.active = true;
   }
@@ -206,8 +232,9 @@ export class ShipMarketController extends Component {
     const playerData = SaveManager.getInstance().loadPlayerData();
     const balance = (playerData?.balance ?? 0) - deductedCost;
 
+    const prevIds = MarketSessionData.lots.map((l) => l.config.id);
     MarketSessionData.hopCount++;
-    MarketSessionData.lots = ShipMarket.generateLots(this._allConfigs, balance);
+    MarketSessionData.lots = ShipMarket.generateLots(this._allConfigs, balance, prevIds);
 
     const direction: 1 | -1 = Math.random() < 0.5 ? 1 : -1;
     const nextBg = this._hopBackgrounds[MarketSessionData.hopCount] ?? null;

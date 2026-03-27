@@ -1,4 +1,4 @@
-import { _decorator, Component, Label, Button, Node, Color, director, Sprite, SpriteFrame, resources } from 'cc';
+import { _decorator, Component, Label, Button, Node, Color, director, Sprite, SpriteFrame } from 'cc';
 import { ShipLot } from '../utils/Types';
 import { ShipMarket } from '../economy/ShipMarket';
 import { MarketSessionData } from '../utils/MarketSessionData';
@@ -58,6 +58,9 @@ export class ShipDetailController extends Component {
   @property(Node)
   shipImageNode: Node = null!;
 
+  @property(Label)
+  balanceLabel: Label = null!;
+
   private _currentLot: ShipLot | null = null;
   private _marketListPanel: Node | null = null;
 
@@ -66,7 +69,7 @@ export class ShipDetailController extends Component {
    * @param lot The ShipLot to display.
    * @param marketListPanel Reference to the market list panel (for back navigation).
    */
-  showLot(lot: ShipLot, marketListPanel: Node): void {
+  showLot(lot: ShipLot, marketListPanel: Node, shipSprite: SpriteFrame | null = null): void {
     this._currentLot = lot;
     this._marketListPanel = marketListPanel;
 
@@ -76,16 +79,10 @@ export class ShipDetailController extends Component {
     this.shipNameLabel.string = cfg.name;
     this.priceLabel.string = `${lot.price.toLocaleString('ru-RU')} ₽`;
 
-    // Load ship image dynamically
-    if (this.shipImageNode) {
+    // Set ship image from pre-bound sprite passed by caller
+    if (this.shipImageNode && shipSprite) {
       const sprite = this.shipImageNode.getComponent(Sprite);
-      if (sprite) {
-        resources.load(`ships/${cfg.id}`, SpriteFrame, (err, asset) => {
-          if (!err && sprite.isValid) {
-            sprite.spriteFrame = asset as SpriteFrame;
-          }
-        });
-      }
+      if (sprite) sprite.spriteFrame = shipSprite;
     }
 
     const conditionText = CONDITION_LABELS[lot.condition] ?? lot.condition;
@@ -128,6 +125,9 @@ export class ShipDetailController extends Component {
     const playerData = SaveManager.getInstance().loadPlayerData();
     const balance = playerData?.balance ?? 0;
     this.buyButton.interactable = balance >= lot.price;
+    if (this.balanceLabel) {
+      this.balanceLabel.string = `Баланс: ${balance.toLocaleString('ru-RU')} ₽`;
+    }
   }
 
   /** Build a summary of all damaged systems. */
@@ -135,17 +135,17 @@ export class ShipDetailController extends Component {
     const warnings: string[] = [];
     const dmg = lot.damage;
 
-    if (dmg.engine < 1.0) warnings.push(`Двигатель: ${Math.round(dmg.engine * 100)}%`);
+    if (dmg.engine < 1.0) warnings.push(`двигатель: ${Math.round(dmg.engine * 100)}%`);
     if (dmg.fuelSystem < 1.0)
-      warnings.push(`Топливная система: ${Math.round(dmg.fuelSystem * 100)}%`);
-    if (dmg.cargoHold < 1.0) warnings.push(`Грузовой отсек: ${Math.round(dmg.cargoHold * 100)}%`);
-    if (dmg.armor < 1.0) warnings.push(`Броня: ${Math.round(dmg.armor * 100)}%`);
-    if (!dmg.asteroidShield) warnings.push('Астероидный щит: отсутствует');
-    if (!dmg.weapons) warnings.push('Оружие: отсутствует');
-    if (!dmg.autopilotUnit) warnings.push('Автопилот: повреждён');
+      warnings.push(`топливная система: ${Math.round(dmg.fuelSystem * 100)}%`);
+    if (dmg.cargoHold < 1.0) warnings.push(`грузовой отсек: ${Math.round(dmg.cargoHold * 100)}%`);
+    if (dmg.armor < 1.0) warnings.push(`броня: ${Math.round(dmg.armor * 100)}%`);
+    if (!dmg.asteroidShield) warnings.push('астероидный щит: отсутствует');
+    if (!dmg.weapons) warnings.push('оружие: отсутствует');
+    if (!dmg.autopilotUnit) warnings.push('автопилот: повреждён');
 
     if (warnings.length > 0) {
-      this.damageWarningLabel.string = `Повреждения: ${warnings.join(', ')}`;
+      this.damageWarningLabel.string = this._wrapAtComma(`Повреждения: ${warnings.join(', ')}`, 50);
       this.damageWarningLabel.color = COLOR_RED;
       this.damageWarningLabel.node.active = true;
     } else {
@@ -153,6 +153,21 @@ export class ShipDetailController extends Component {
       this.damageWarningLabel.color = COLOR_GREEN;
       this.damageWarningLabel.node.active = true;
     }
+  }
+
+  /** Wrap text at comma boundaries so no line exceeds maxLen characters. */
+  private _wrapAtComma(text: string, maxLen: number): string {
+    if (text.length <= maxLen) return text;
+    const lines: string[] = [];
+    let remaining = text;
+    while (remaining.length > maxLen) {
+      const commaIdx = remaining.indexOf(',', maxLen);
+      if (commaIdx === -1) break;
+      lines.push(remaining.slice(0, commaIdx + 1));
+      remaining = remaining.slice(commaIdx + 1).trimStart();
+    }
+    lines.push(remaining);
+    return lines.join('\n');
   }
 
   /** Called by BuyButton click event. */

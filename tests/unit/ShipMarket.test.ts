@@ -78,12 +78,20 @@ describe('generateLots', () => {
     }
   });
 
-  it('guarantees one affordable lot', () => {
-    // Use a low balance so most lots are unaffordable
+  it('guarantees one affordable lot on non-first market', () => {
     for (let i = 0; i < 50; i++) {
       const lots = ShipMarket.generateLots(allConfigs, 500_000);
       const affordable = lots.filter((l) => ShipMarket.canAfford(l, 500_000));
       expect(affordable.length).toBeGreaterThanOrEqual(1);
+    }
+  });
+
+  it('first market: all 3 lots affordable', () => {
+    const balance = 3_000_000;
+    for (let i = 0; i < 20; i++) {
+      const lots = ShipMarket.generateLots(allConfigs, balance, [], true);
+      const affordable = lots.filter((l) => ShipMarket.canAfford(l, balance));
+      expect(affordable.length).toBe(3);
     }
   });
 

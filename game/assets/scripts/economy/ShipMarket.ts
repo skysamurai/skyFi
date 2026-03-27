@@ -8,33 +8,61 @@ import { ShipLotGenerator } from './ShipLotGenerator';
 export class ShipMarket {
   /**
    * Generate 3 lots from the pool of ship configs.
-   * Guarantees at least 1 lot affordable with given balance.
+   * isFirstMarket=true (Earth): all 3 lots must be affordable.
+   * isFirstMarket=false: at least 1 lot is affordable.
    * No duplicate ship ids in the result.
    */
-  static generateLots(allConfigs: ShipConfig[], balance: number): ShipLot[] {
-    const shuffled = fisherYatesShuffle([...allConfigs]);
+  static generateLots(
+    allConfigs: ShipConfig[],
+    balance: number,
+    excludeIds: string[] = [],
+    isFirstMarket: boolean = false,
+  ): ShipLot[] {
+    const pool = excludeIds.length > 0
+      ? allConfigs.filter((c) => !excludeIds.includes(c.id))
+      : allConfigs;
+
+    if (isFirstMarket) {
+      return ShipMarket._generateAffordableLots(pool, balance);
+    }
+
+    const shuffled = fisherYatesShuffle([...pool]);
     const selected = shuffled.slice(0, 3);
     const lots = selected.map((config) => ShipLotGenerator.generate(config));
 
-    // Check if at least one lot is affordable
-    const hasAffordable = lots.some((lot) => ShipMarket.canAfford(lot, balance));
-
-    if (!hasAffordable) {
-      // Find the cheapest config by basePrice
-      const sorted = [...allConfigs].sort((a, b) => a.basePrice - b.basePrice);
+    // Guarantee at least 1 affordable lot
+    if (!lots.some((lot) => ShipMarket.canAfford(lot, balance))) {
+      const sorted = [...pool].sort((a, b) => a.basePrice - b.basePrice);
       const cheapest = sorted[0];
       const damage = ShipLotGenerator.generateDamage('new');
       const price = ShipLotGenerator.calculatePrice(cheapest, 'new', damage);
-      const affordableLot: ShipLot = {
-        config: cheapest,
-        condition: 'new',
-        damage,
-        price,
-      };
-      lots[2] = affordableLot;
+      lots[2] = { config: cheapest, condition: 'new', damage, price };
     }
 
     return lots;
+  }
+
+  /**
+   * Generate 3 lots all affordable with given balance.
+   * Used for the first (Earth) market visit.
+   */
+  private static _generateAffordableLots(pool: ShipConfig[], balance: number): ShipLot[] {
+    const MAX_ATTEMPTS = 50;
+    for (let attempt = 0; attempt < MAX_ATTEMPTS; attempt++) {
+      const shuffled = fisherYatesShuffle([...pool]);
+      const selected = shuffled.slice(0, 3);
+      const lots = selected.map((config) => ShipLotGenerator.generate(config));
+      if (lots.every((lot) => ShipMarket.canAfford(lot, balance))) {
+        return lots;
+      }
+    }
+    // Fallback: force all 3 to be affordable by picking cheapest configs
+    const sorted = [...pool].sort((a, b) => a.basePrice - b.basePrice);
+    return sorted.slice(0, 3).map((config) => {
+      const damage = ShipLotGenerator.generateDamage('used');
+      const price = ShipLotGenerator.calculatePrice(config, 'used', damage);
+      return { config, condition: 'used' as const, damage, price };
+    });
   }
 
   /** Returns true if player balance >= lot price. */

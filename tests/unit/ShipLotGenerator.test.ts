@@ -96,21 +96,20 @@ describe('generateDamage', () => {
     }
   });
 
-  it('incomplete ship autopilotUnit can be false', () => {
-    // Over many samples, at least some should have autopilotUnit false (70% chance)
-    let falseCount = 0;
+  it('incomplete ship always missing asteroidShield, weapons and autopilotUnit can be false', () => {
+    let weaponsFalseCount = 0;
+    let autopilotFalseCount = 0;
     const N = 200;
     for (let i = 0; i < N; i++) {
       const damage = ShipLotGenerator.generateDamage('incomplete');
-      if (!damage.autopilotUnit) falseCount++;
+      // asteroidShield is always missing for incomplete ships
+      expect(damage.asteroidShield).toBe(false);
+      if (!damage.weapons) weaponsFalseCount++;
+      if (!damage.autopilotUnit) autopilotFalseCount++;
     }
-    expect(falseCount).toBeGreaterThan(0);
-    // asteroidShield and weapons should always be true for incomplete
-    for (let i = 0; i < 50; i++) {
-      const damage = ShipLotGenerator.generateDamage('incomplete');
-      expect(damage.asteroidShield).toBe(true);
-      expect(damage.weapons).toBe(true);
-    }
+    // weapons missing in ~50% of cases, autopilot in ~70%
+    expect(weaponsFalseCount).toBeGreaterThan(0);
+    expect(autopilotFalseCount).toBeGreaterThan(0);
   });
 });
 
